@@ -5,7 +5,7 @@ const TEXT = ['name', 'pronouns', 'designation', 'college', 'registration', 'sup
   'city', 'address', 'hours', 'freeConsult', 'email', 'phone', 'website', 'bookingUrl', 'referredBy', 'confirm', 'yearsInPractice', 'education', 'insurersText'];
 const LISTS = ['issues', 'approaches', 'ages', 'sessionTypes', 'communities', 'languages', 'formats', 'payment'];
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.LEADS) return json({ ok: false, error: 'not_configured' }, 503);
   const raw = await request.text();
   if (raw.length > 3000000) return json({ ok: false, error: 'too_large' }, 413);
@@ -28,6 +28,10 @@ export async function onRequestPost({ request, env }) {
   p.photoKey = `photo:${id}`;
   await env.LEADS.put(p.photoKey, bytes, { metadata: { contentType: `image/${m[1]}`, name: p.name } });
   await env.LEADS.put(`profile:${id}`, JSON.stringify(p));
+  // Email the site owner through the cheaptherapy-notify Worker (service binding NOTIFY), without delaying the reply.
+  if (env.NOTIFY) {
+    waitUntil(env.NOTIFY.fetch('https://notify.internal/', { method: 'POST', body: JSON.stringify(p) }).catch(() => {}));
+  }
   return json({ ok: true });
 }
 
