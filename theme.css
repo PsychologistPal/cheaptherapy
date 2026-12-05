@@ -1,1 +1,51 @@
-:root{--ink:#173e37;--accent:#17634f;--paper:#f8faf7;--line:#dce7df}body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{border-bottom:1px solid var(--line);padding-top:20px;padding-bottom:20px}.logo{color:#174b3c;text-decoration:none}nav a{font-size:14px;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:5px}.hero{background:linear-gradient(125deg,#e8f3eb,#f5f8ef);gap:40px}.hero h1{max-width:720px}.hero p{max-width:580px;font-size:18px}.button{background:var(--accent);border-radius:10px;min-height:48px;transition:background .15s}.button:hover{background:#104b3c}.price,.tile{border:1px solid var(--line);box-shadow:0 5px 22px #173e3709;border-radius:16px}.price strong{color:var(--accent)}a.tile{text-decoration:none;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:12px}a.tile:after{content:'→';color:var(--accent)}a.tile:hover{border-color:var(--accent);background:#f1f8f2}.strip{background:#23594b}.notice{background:#f1eddf;color:#514a36}footer{background:#173e37;color:white}footer .logo{color:white}footer a{display:inline-block;margin:4px 3px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b47828;outline-offset:4px}select,button{border:1px solid #a8bdb0;border-radius:8px;background:white;color:var(--ink)}#filters{background:#eaf3ec;padding:20px;border-radius:14px;margin:24px 0}#filters label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}#results{padding:24px 0}main>section>p{max-width:760px} @media(max-width:700px){header{gap:12px}nav{width:100%;gap:14px!important}nav a{font-size:14px}.hero h1{font-size:46px}.hero p{font-size:16px}.button{display:inline-flex;align-items:center;justify-content:center}section{padding-top:36px;padding-bottom:36px}#filters label{flex:1 1 130px}footer{padding-bottom:35px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142B47;background:#F5F7FA}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0}
+a{color:#1B5FAD}a:hover{color:#14477F}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E08A1E;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.crisis{background:#FFF4E5;color:#6B3A00;font-size:14px;text-align:center;padding:9px 16px}
+header.site{background:#fff;border-bottom:1px solid #DCE3EC}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#142B47;font:700 21px "Space Grotesk",sans-serif}
+.logo span.mark{width:34px;height:34px;border-radius:9px;background:#1B5FAD;display:flex;align-items:center;justify-content:center}
+nav.main{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px}
+nav.main a{text-decoration:none;color:#142B47}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:12px;background:#1B5FAD;color:#fff!important;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#14477F}
+.btn.ghost{background:#fff;color:#142B47!important;border:1px solid #C7D3E2}
+.btn.ghost:hover{background:#EEF3F9}
+.pill{min-height:44px;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid #C7D3E2;background:#fff;color:#142B47}
+.pill[aria-pressed=true]{background:#1B5FAD;border-color:#1B5FAD;color:#fff}
+.muted{color:#3C5170}.small{font-size:14px}.tiny{font-size:13px;color:#4D6382}
+.card{background:#fff;border:1px solid #DCE3EC;border-radius:16px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+section.band{padding:64px 0}section.white{background:#fff;border-top:1px solid #DCE3EC;border-bottom:1px solid #DCE3EC}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:#14477F;background:#DFEAF7;padding:5px 10px;border-radius:999px}
+.badge.grey{color:#142B47;background:#EEF3F9}
+label.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{font:inherit;padding:11px 12px;border:1px solid #C7D3E2;border-radius:10px;background:#fff;color:#142B47}
+footer.site{background:#0E1F36;color:#C8D6EA;font-size:14px}
+footer.site a{color:#C8D6EA}
+footer.site .wrap{padding-top:36px;padding-bottom:36px;display:flex;flex-direction:column;gap:14px}
+.hero{background:#E8F0FA}
+.searchbox{background:#fff;border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;box-shadow:0 12px 32px rgba(20,43,71,.10);text-align:left}
+.searchbox label{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{text-decoration:none;color:#142B47;background:#fff;border:1px solid #DCE3EC;border-radius:999px;padding:11px 17px}
+.chip:hover{border-color:#1B5FAD}
+.tile{text-decoration:none;color:#142B47;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.tile:after{content:"\2192";color:#1B5FAD}.tile:hover{border-color:#1B5FAD}
+.layout{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;padding:32px 0 64px}
+aside.filters{flex:1 1 260px;max-width:310px;display:flex;flex-direction:column;gap:20px}
+aside.filters h2{font-size:16px;margin-bottom:8px}
+aside.filters .opt{display:flex;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+aside.filters input[type=checkbox]{width:18px;height:18px}
+.results{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.tcard{display:flex;flex-wrap:wrap;gap:20px}
+.avatar{width:88px;height:88px;border-radius:50%;background:#D6E4F5;flex:0 0 auto;object-fit:cover}
+.tcard .fee{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #E6ECF3;padding-left:20px}
+.feebig{font:700 26px "Space Grotesk",sans-serif}
+details{border-bottom:1px solid #DCE3EC;padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:17px}
+.prose{max-width:760px}.prose p,.prose li{font-size:17px;line-height:1.65;color:#3C5170}
+@media(max-width:700px){h1{font-size:40px!important}.tcard .fee{border-left:0;padding-left:0}section.band{padding:44px 0}}
