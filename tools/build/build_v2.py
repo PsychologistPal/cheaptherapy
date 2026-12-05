@@ -235,7 +235,10 @@ def for_therapists():
 <label class="field">Years in practice<input type="number" name="yearsInPractice" min="0"></label>
 <label class="field">Highest degree and school<input type="text" name="education" placeholder="e.g. MA Counselling Psychology, Yorkville University"></label>
 <label class="field">Your gender (optional)<select name="gender">{opts(GENDERS, "Prefer not to say")}</select></label>
-<label class="field">Photo link (optional)<input type="url" name="photo" placeholder="https://… or we'll ask by email"></label>
+<div class="field full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<img id="photoPreview" alt="" style="width:88px;height:88px;border-radius:50%;object-fit:cover;background:#E6EEF5;flex:0 0 auto">
+<label class="field" style="flex:1 1 260px">Profile photo (required)<input type="file" name="photoFile" id="photoFile" accept="image/jpeg,image/png,image/webp" required>
+<span class="tiny" style="font-weight:400">A clear, recent headshot. JPG, PNG or WebP. Shown on your public profile.</span></label></div>
 <label class="field full">Personal statement<textarea name="bio" rows="6" maxlength="2500" required placeholder="Who you work with, how you work, and what clients can expect. Plain, factual language; no testimonials."></textarea></label>
 <label class="field full">Short summary for search results<input type="text" name="summary" maxlength="180" placeholder="One or two sentences"></label>
 </fieldset><div style="display:flex;justify-content:space-between;margin-top:22px">{step_btns(False, "Next: your practice")}</div></div>
@@ -293,7 +296,12 @@ function show(n){steps.forEach(function(s,k){s.hidden=k!==n});[].forEach.call(ba
 function valid(s){var bad=[].filter.call(s.querySelectorAll('[required]'),function(x){return !(x.type==='checkbox'?x.checked:x.value.trim())});
 if(bad.length){m.style.color='#9A2B1D';m.textContent='Please fill in the required fields.';bad[0].focus();return false}m.textContent='';return true}
 f.addEventListener('click',function(e){if(e.target.hasAttribute('data-next')&&valid(steps[i]))show(i+1);if(e.target.hasAttribute('data-back'))show(i-1);});
-f.addEventListener('submit',function(e){e.preventDefault();if(!valid(steps[i]))return;var d={},fd=new FormData(f);fd.forEach(function(v,k){if(d[k]!==undefined){d[k]=[].concat(d[k],v)}else d[k]=v});
+var pf=document.getElementById('photoFile'),pv=document.getElementById('photoPreview'),photoData='';
+pf.addEventListener('change',function(){photoData='';var file=pf.files[0];if(!file)return;var img=new Image(),url=URL.createObjectURL(file);
+img.onload=function(){var max=800,sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',0.85);pv.src=photoData;URL.revokeObjectURL(url);m.textContent='';};
+img.onerror=function(){pf.value='';m.style.color='#9A2B1D';m.textContent='We couldn\\'t read that image. Please choose a JPG or PNG photo.';};img.src=url;});
+f.addEventListener('submit',function(e){e.preventDefault();if(!valid(steps[i]))return;if(!photoData){m.style.color='#9A2B1D';m.textContent='Please add a profile photo (step 1).';return;}var d={},fd=new FormData(f);fd.delete('photoFile');fd.forEach(function(v,k){if(d[k]!==undefined){d[k]=[].concat(d[k],v)}else d[k]=v});d.photoData=photoData;
 ['issues','approaches','ages','sessionTypes','communities','languages','formats','payment'].forEach(function(k){if(d[k]!==undefined)d[k]=[].concat(d[k])});
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.style.color='#0F3D66';m.textContent='Sending…';
 fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;

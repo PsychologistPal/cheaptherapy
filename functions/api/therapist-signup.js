@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: POST /api/therapist-signup
 // Stores therapist profile submissions in the KV namespace bound as LEADS (Pages project > Settings > Bindings).
-const TEXT = ['name', 'pronouns', 'designation', 'college', 'registration', 'supervisor', 'gender', 'photo', 'summary',
+const TEXT = ['name', 'pronouns', 'designation', 'college', 'registration', 'supervisor', 'gender', 'summary',
   'spec1', 'spec2', 'spec3', 'faith', 'feeLow', 'feeHigh', 'standardFee', 'couplesFee', 'lowCostSpots', 'sessionLength',
   'city', 'address', 'hours', 'freeConsult', 'email', 'phone', 'website', 'bookingUrl', 'referredBy', 'confirm', 'yearsInPractice', 'education', 'insurersText'];
 const LISTS = ['issues', 'approaches', 'ages', 'sessionTypes', 'communities', 'languages', 'formats', 'payment'];
@@ -8,7 +8,7 @@ const LISTS = ['issues', 'approaches', 'ages', 'sessionTypes', 'communities', 'l
 export async function onRequestPost({ request, env }) {
   if (!env.LEADS) return json({ ok: false, error: 'not_configured' }, 503);
   const raw = await request.text();
-  if (raw.length > 40000) return json({ ok: false, error: 'too_large' }, 413);
+  if (raw.length > 3000000) return json({ ok: false, error: 'too_large' }, 413);
   let data;
   try { data = JSON.parse(raw); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
   if (data.hp) return json({ ok: true }); // honeypot: bots fill the hidden field
@@ -19,8 +19,15 @@ export async function onRequestPost({ request, env }) {
   if (!p.name || !p.registration || !p.bio || !p.feeLow || p.confirm !== 'yes' || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) {
     return json({ ok: false, error: 'missing_fields' }, 400);
   }
+  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(data.photoData || ''));
+  if (!m) return json({ ok: false, error: 'photo_required' }, 400);
+  const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+  if (bytes.length > 2000000) return json({ ok: false, error: 'photo_too_large' }, 413);
   p.receivedAt = new Date().toISOString();
-  await env.LEADS.put(`profile:${p.receivedAt}:${crypto.randomUUID()}`, JSON.stringify(p));
+  const id = `${p.receivedAt}:${crypto.randomUUID()}`;
+  p.photoKey = `photo:${id}`;
+  await env.LEADS.put(p.photoKey, bytes, { metadata: { contentType: `image/${m[1]}`, name: p.name } });
+  await env.LEADS.put(`profile:${id}`, JSON.stringify(p));
   return json({ ok: true });
 }
 
