@@ -57,6 +57,6 @@
 <p style="margin:0">© 2026 CheapTherapy.ca</p></div></footer><script>
 document.getElementById('signup').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=document.getElementById('signupmsg'),b=f.querySelector('button');
 b.disabled=true;m.textContent='Sending…';fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
-.then(function(r){if(!r.ok)throw 0;f.reset();m.style.color='#14477F';m.textContent='Thanks! We received your details and will be in touch soon.';})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.style.color='#14477F';m.innerHTML='Thanks! We received your details. <strong>Last step:</strong> <a href="https://buy.stripe.com/9B64gA5tOcUr5no6ly2sM00">start your $19/month listing subscription</a>. Your profile goes live once we verify your registration.';})
 .catch(function(){m.style.color='#9A2B1D';m.textContent='Sorry, something went wrong. Please try again later.';}).finally(function(){b.disabled=false;});});
 </script></body></html>
