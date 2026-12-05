@@ -5,6 +5,8 @@ main = "src/index.js"
 compatibility_date = "2026-11-30"
 workers_dev = false
 preview_urls = false
+# Keep NOTIFY_TO, which is set in the dashboard, when this Worker redeploys.
+keep_vars = true
 
 # Unrestricted send binding: Email Routing only delivers to verified destination addresses.
 # The recipient is the NOTIFY_TO variable, set in the Cloudflare dashboard (not stored in this public repo).
