@@ -1,1 +1,533 @@
-[]
+[
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": true,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [
+   "Newcomers and immigrants",
+   "Students"
+  ],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-1",
+  "designation": "Registered Psychotherapist (Qualifying)",
+  "supervisor": "[Supervisor name], RP",
+  "city": "Toronto",
+  "formats": [
+   "Online video",
+   "In person"
+  ],
+  "feeLow": 45,
+  "feeHigh": 70,
+  "standardFee": 110,
+  "lowCostSpots": 3,
+  "issues": [
+   "Anxiety",
+   "Stress",
+   "Life transitions",
+   "Self-esteem",
+   "Newcomer and immigration stress"
+  ],
+  "specialties": [
+   "Anxiety",
+   "Newcomer stress",
+   "Self-esteem"
+  ],
+  "approaches": [
+   "Cognitive Behavioural Therapy (CBT)",
+   "Acceptance and Commitment Therapy (ACT)"
+  ],
+  "ages": [
+   "Young adults (18-25)",
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Individual"
+  ],
+  "languages": [
+   "English",
+   "Farsi"
+  ],
+  "gender": "Woman",
+  "summary": "Practical, warm support for worry, stress and big life changes."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": false,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-2",
+  "designation": "Registered Psychotherapist",
+  "city": "Ottawa",
+  "formats": [
+   "Online video",
+   "Phone"
+  ],
+  "feeLow": 60,
+  "feeHigh": 95,
+  "standardFee": 140,
+  "lowCostSpots": 2,
+  "issues": [
+   "Depression",
+   "Burnout",
+   "Grief and loss",
+   "Men's issues"
+  ],
+  "specialties": [
+   "Depression",
+   "Burnout",
+   "Grief"
+  ],
+  "approaches": [
+   "Person-centred",
+   "Mindfulness-based",
+   "Psychodynamic"
+  ],
+  "ages": [
+   "Adults",
+   "Older adults (65+)"
+  ],
+  "sessionTypes": [
+   "Individual"
+  ],
+  "languages": [
+   "English",
+   "French"
+  ],
+  "gender": "Man",
+  "summary": "Steady, unhurried space to work through low mood, loss and exhaustion."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": false,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card",
+   "Direct billing to insurance"
+  ],
+  "communities": [],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-3",
+  "designation": "Registered Social Worker",
+  "city": "Mississauga",
+  "formats": [
+   "In person",
+   "Online video"
+  ],
+  "feeLow": 70,
+  "feeHigh": 120,
+  "standardFee": 150,
+  "couplesFee": 170,
+  "lowCostSpots": 1,
+  "issues": [
+   "Relationship issues",
+   "Infidelity",
+   "Family conflict",
+   "Parenting"
+  ],
+  "specialties": [
+   "Couples",
+   "Parenting",
+   "Family conflict"
+  ],
+  "approaches": [
+   "Emotionally Focused Therapy (EFT)",
+   "Gottman method",
+   "Family systems"
+  ],
+  "ages": [
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Couples",
+   "Family",
+   "Individual"
+  ],
+  "languages": [
+   "English",
+   "Punjabi",
+   "Hindi"
+  ],
+  "gender": "Woman",
+  "summary": "Helping couples and families communicate and reconnect."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": true,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [
+   "Students",
+   "LGBTQ+ affirming"
+  ],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-4",
+  "designation": "Supervised student therapist",
+  "supervisor": "[Supervisor name], RP",
+  "city": "",
+  "formats": [
+   "Online video"
+  ],
+  "feeLow": 35,
+  "feeHigh": 50,
+  "standardFee": 50,
+  "lowCostSpots": 4,
+  "issues": [
+   "Anxiety",
+   "Social anxiety",
+   "School issues",
+   "Loneliness"
+  ],
+  "specialties": [
+   "Students",
+   "Social anxiety",
+   "Loneliness"
+  ],
+  "approaches": [
+   "Cognitive Behavioural Therapy (CBT)",
+   "Solution-focused"
+  ],
+  "ages": [
+   "Teens (13-17)",
+   "Young adults (18-25)"
+  ],
+  "sessionTypes": [
+   "Individual",
+   "Teens"
+  ],
+  "languages": [
+   "English",
+   "Mandarin",
+   "Cantonese"
+  ],
+  "gender": "Non-binary",
+  "summary": "Low-cost online sessions for students and young adults."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": false,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "Credit card",
+   "Direct billing to insurance"
+  ],
+  "communities": [
+   "Veterans and first responders",
+   "Healthcare workers"
+  ],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-5",
+  "designation": "Psychologist",
+  "city": "Hamilton",
+  "formats": [
+   "In person",
+   "Online video"
+  ],
+  "feeLow": 90,
+  "feeHigh": 150,
+  "standardFee": 225,
+  "lowCostSpots": 1,
+  "issues": [
+   "Trauma",
+   "PTSD",
+   "OCD",
+   "Panic attacks"
+  ],
+  "specialties": [
+   "Trauma",
+   "OCD",
+   "Panic"
+  ],
+  "approaches": [
+   "EMDR",
+   "Exposure and Response Prevention (ERP)",
+   "Trauma-focused"
+  ],
+  "ages": [
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Individual"
+  ],
+  "languages": [
+   "English",
+   "Arabic"
+  ],
+  "gender": "Man",
+  "summary": "Evidence-based treatment for trauma, OCD and panic."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": false,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [
+   "LGBTQ+ affirming",
+   "Neurodivergent"
+  ],
+  "faith": "",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-6",
+  "designation": "Registered Psychotherapist",
+  "city": "London",
+  "formats": [
+   "Online video",
+   "Phone",
+   "In person"
+  ],
+  "feeLow": 55,
+  "feeHigh": 90,
+  "standardFee": 130,
+  "lowCostSpots": 2,
+  "issues": [
+   "Eating disorders",
+   "Body image",
+   "Self-harm",
+   "Emotional regulation"
+  ],
+  "specialties": [
+   "Body image",
+   "Emotional regulation",
+   "Self-harm"
+  ],
+  "approaches": [
+   "Dialectical Behaviour Therapy (DBT)",
+   "Compassion-focused",
+   "Internal Family Systems (IFS)"
+  ],
+  "ages": [
+   "Teens (13-17)",
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Individual",
+   "Group"
+  ],
+  "languages": [
+   "English",
+   "Spanish"
+  ],
+  "gender": "Woman",
+  "summary": "Compassionate support for body image, eating and big emotions."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": true,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [],
+  "faith": "Muslim",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-7",
+  "designation": "Registered Psychotherapist (Qualifying)",
+  "supervisor": "[Supervisor name], RP",
+  "city": "Brampton",
+  "formats": [
+   "Online video",
+   "In person"
+  ],
+  "feeLow": 40,
+  "feeHigh": 65,
+  "standardFee": 100,
+  "lowCostSpots": 3,
+  "issues": [
+   "Addiction",
+   "Substance use",
+   "Gambling",
+   "Anger management"
+  ],
+  "specialties": [
+   "Addiction",
+   "Gambling",
+   "Anger"
+  ],
+  "approaches": [
+   "Motivational interviewing",
+   "Cognitive Behavioural Therapy (CBT)"
+  ],
+  "ages": [
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Individual",
+   "Group"
+  ],
+  "languages": [
+   "English",
+   "Urdu",
+   "Punjabi"
+  ],
+  "gender": "Man",
+  "summary": "Non-judgmental help with substance use, gambling and anger."
+ },
+ {
+  "active": true,
+  "sample": true,
+  "name": "Sample Therapist",
+  "pronouns": "",
+  "college": "",
+  "registration": "",
+  "supervised": false,
+  "sessionLength": 50,
+  "freeConsult": true,
+  "payment": [
+   "e-Transfer",
+   "Credit card"
+  ],
+  "communities": [],
+  "faith": "Christian",
+  "hours": "Weekdays and some evenings",
+  "bio": "This is a sample profile that shows how a therapist's listing will look on Cheap Therapy.\nReal profiles include the therapist's own personal statement: who they work with, how they work, and what clients can expect in a first session.",
+  "email": "",
+  "phone": "",
+  "bookingUrl": "",
+  "website": "",
+  "photo": "",
+  "id": "sample-8",
+  "designation": "Registered Psychotherapist",
+  "city": "Kitchener-Waterloo",
+  "formats": [
+   "Online video"
+  ],
+  "feeLow": 65,
+  "feeHigh": 100,
+  "standardFee": 135,
+  "lowCostSpots": 0,
+  "issues": [
+   "Perinatal and postpartum",
+   "Infertility",
+   "Parenting",
+   "Anxiety"
+  ],
+  "specialties": [
+   "Postpartum",
+   "Infertility",
+   "New parents"
+  ],
+  "approaches": [
+   "Attachment-based",
+   "Mindfulness-based",
+   "Person-centred"
+  ],
+  "ages": [
+   "Adults"
+  ],
+  "sessionTypes": [
+   "Individual",
+   "Couples"
+  ],
+  "languages": [
+   "English",
+   "Portuguese"
+  ],
+  "gender": "Woman",
+  "summary": "Support through fertility, pregnancy and the early parenting years."
+ }
+]
