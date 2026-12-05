@@ -37,7 +37,7 @@ var CT = (function () {
 
 
   function card(t, i) {
-    var url = '/therapist/?id=' + encodeURIComponent(t.id);
+    var url = '/therapist/' + encodeURIComponent(t.id) + '/';
     var quick = t.sample ? '' : (t.email ? '<a class="btn ghost" style="min-height:40px;padding:8px 14px" href="mailto:' + esc(t.email) + '">Email</a>' : '') +
       (t.phone ? '<a class="btn ghost" style="min-height:40px;padding:8px 14px" href="tel:' + esc(String(t.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '');
     return '<article class="card tcard" style="animation-delay:' + Math.min(i || 0, 10) * 60 + 'ms">' + avatar(t) +
@@ -134,7 +134,7 @@ var CT = (function () {
   }
 
   function profile() {
-    var id = new URLSearchParams(location.search).get('id');
+    var id = new URLSearchParams(location.search).get('id') || decodeURIComponent((location.pathname.match(/\/therapist\/([^\/]+)\/?$/) || [])[1] || '');
     var box = document.getElementById('profile');
     load().then(function (all) {
       var t = all.filter(function (x) { return x.id === id; })[0];

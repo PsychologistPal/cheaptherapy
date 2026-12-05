@@ -118,7 +118,35 @@ def not_found():
     open(os.path.join(OUT, "404.html"), "w").write(s)
 
 
+def profiles():
+    """A static page per therapist at /therapist/<id>/ with its own title and description."""
+    data = json.load(open(os.path.join(OUT, "data", "therapists.json")))
+    for t in data:
+        if t.get("active") is False:
+            continue
+        name = t.get("name", "Therapist")
+        where = t.get("city") or "Online across Ontario"
+        title = f"{name}, {t.get('designation', '')} in {where} | Cheap Therapy"
+        desc = f"{t.get('summary', '')} Fees from ${t.get('feeLow')} per session. {t.get('designation', '')}, {where}."
+        body = '<section class="hero" style="padding:0"><div class="wrap" style="padding-top:28px;padding-bottom:120px"><a href="/therapists/">← Back to results</a></div></section><div class="wrap" style="margin-top:-90px;position:relative;z-index:2;padding-bottom:64px" id="profile"><p class="muted">Loading…</p></div>'
+        path = f"therapist/{t['id']}"
+        b.page(path, title, desc, body, og_type="profile", scripts='<script src="/assets/directory.js?v=3"></script><script>CT.profile();</script>')
+        if t.get("sample"):
+            fp = os.path.join(OUT, path, "index.html")
+            h = open(fp).read().replace('content="index,follow"', 'content="noindex,follow"', 1)
+            open(fp, "w").write(h)
+
+
 if __name__ == "__main__":
+    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
+    # Refresh sample profiles only while the directory has no real therapists.
+    dp = os.path.join(OUT, "data", "therapists.json")
+    try:
+        cur = json.load(open(dp))
+    except Exception:
+        cur = []
+    if all(t.get("sample") for t in cur):
+        shutil.copy(os.path.join(HERE, "therapists.sample.json"), dp)
     for t in b.TOPICS:
         topic(t)
     b.build_simple()
@@ -130,24 +158,20 @@ if __name__ == "__main__":
         city(c)
     ontario_index()
     not_found()
+    profiles()
     blog.sitemap(OUT)
+    # real (non-sample) therapist pages go in the sitemap
+    _real = [t for t in json.load(open(os.path.join(OUT, 'data', 'therapists.json'))) if not t.get('sample') and t.get('active') is not False]
     # sitemap: add city pages
     sm = open(os.path.join(OUT, "sitemap.xml")).read()
     extra = "".join(f"  <url><loc>{b.SITE}/therapists/ontario/{b.city_slug(c)}/</loc><lastmod>{blog.DATE}</lastmod></url>\n" for c in b.CITIES)
     extra += f"  <url><loc>{b.SITE}/therapists/ontario/</loc><lastmod>{blog.DATE}</lastmod></url>\n"
+    extra += "".join(f"  <url><loc>{b.SITE}/therapist/{t['id']}/</loc></url>\n" for t in _real)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm.replace("</urlset>", extra + "</urlset>"))
     with open(os.path.join(OUT, "theme.css"), "w") as fh:
         fh.write(b.CSS.strip() + "\n")
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "directory.js"), os.path.join(OUT, "assets", "directory.js"))
-    # Refresh sample profiles only while the directory has no real therapists.
-    dp = os.path.join(OUT, "data", "therapists.json")
-    try:
-        cur = json.load(open(dp))
-    except Exception:
-        cur = []
-    if all(t.get("sample") for t in cur):
-        shutil.copy(os.path.join(HERE, "therapists.sample.json"), dp)
     shutil.copy(os.path.join(HERE, "therapist-signup.js"), os.path.join(OUT, "functions", "api", "therapist-signup.js"))
     shutil.copy(os.path.join(HERE, "_middleware.js"), os.path.join(OUT, "functions", "_middleware.js"))
     print("built")
