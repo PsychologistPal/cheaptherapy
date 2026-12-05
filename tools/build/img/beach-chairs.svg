@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Two beach chairs under an umbrella facing the sea">
+<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F3FB"/><stop offset="1" stop-color="#FDF1DE"/></linearGradient>
+<clipPath id="c3"><rect width="400" height="300" rx="36"/></clipPath></defs>
+<g clip-path="url(#c3)">
+<rect width="400" height="300" fill="url(#sky3)"/>
+<path d="M0 150c60-8 120-8 200 0s140 6 200 0v40H0Z" fill="#8CC8DE"/>
+<path d="M0 176h400v124H0Z" fill="#F3E9D8"/>
+<path d="M0 176c80 10 160 10 240 2s120-8 160 0" fill="none" stroke="#FBF8F2" stroke-width="5"/>
+<path d="M200 60v170" stroke="#123049" stroke-width="4"/>
+<path d="M110 100c20-50 160-50 180 0Z" fill="#1B5FAD"/>
+<path d="M155 100c8-40 82-40 90 0Z" fill="#FBF8F2" opacity=".9"/>
+<g fill="none" stroke="#123049" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 250l26-56 30 6-22 50M126 236l52 4"/>
+<path d="M250 250l26-56 30 6-22 50M256 236l52 4"/></g>
+<path d="M146 194l30 6-16 34-38-4Z" fill="#3FA79E" opacity=".85"/>
+<path d="M276 194l30 6-16 34-38-4Z" fill="#E08A1E" opacity=".8"/>
+<circle cx="330" cy="70" r="20" fill="#FFD9A0"/>
+</g></svg>

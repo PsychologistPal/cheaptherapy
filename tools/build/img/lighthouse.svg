@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Lighthouse on rocks by a gentle sea">
+<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEEF8"/><stop offset="1" stop-color="#F6EBD5"/></linearGradient>
+<clipPath id="c2"><rect width="400" height="300" rx="36"/></clipPath></defs>
+<g clip-path="url(#c2)">
+<rect width="400" height="300" fill="url(#sky2)"/>
+<path d="M232 92 380 40v104Z" fill="#FFE2B2" opacity=".55"/>
+<circle cx="80" cy="70" r="26" fill="#FFF3DF"/>
+<path d="M0 200c60-14 120-14 180 0s140 12 220-4v104H0Z" fill="#7FBFD6"/>
+<path d="M150 214c20-30 80-34 110-6l20 92H130Z" fill="#5A7287"/>
+<path d="M196 96h32l10 120h-52Z" fill="#FBF8F2" stroke="#123049" stroke-width="3" stroke-linejoin="round"/>
+<path d="M192 140h40M188 176h48" stroke="#E25C4B" stroke-width="12"/>
+<rect x="196" y="74" width="32" height="22" rx="3" fill="#FFD27A" stroke="#123049" stroke-width="3"/>
+<path d="M190 74h44l-22-20Z" fill="#123049"/>
+<path d="M0 238c70-10 140-8 210 4s130 6 190-6v64H0Z" fill="#1B5FAD" opacity=".55"/>
+<path d="M30 262h50M300 254h60" stroke="#E7F3F9" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

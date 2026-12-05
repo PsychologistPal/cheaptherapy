@@ -2,7 +2,7 @@
 // Stores therapist profile submissions in the KV namespace bound as LEADS (Pages project > Settings > Bindings).
 const TEXT = ['name', 'pronouns', 'designation', 'college', 'registration', 'supervisor', 'gender', 'photo', 'summary',
   'spec1', 'spec2', 'spec3', 'faith', 'feeLow', 'feeHigh', 'standardFee', 'couplesFee', 'lowCostSpots', 'sessionLength',
-  'city', 'address', 'hours', 'freeConsult', 'email', 'phone', 'website', 'bookingUrl', 'referredBy', 'confirm'];
+  'city', 'address', 'hours', 'freeConsult', 'email', 'phone', 'website', 'bookingUrl', 'referredBy', 'confirm', 'yearsInPractice', 'education', 'insurersText'];
 const LISTS = ['issues', 'approaches', 'ages', 'sessionTypes', 'communities', 'languages', 'formats', 'payment'];
 
 export async function onRequestPost({ request, env }) {

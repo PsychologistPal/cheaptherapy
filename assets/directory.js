@@ -35,6 +35,43 @@ var CT = (function () {
       (ini || '<svg width="40%" height="40%" viewBox="0 0 24 24" fill="none" stroke="#1B5FAD" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>') + '</div>';
   }
 
+
+  function card(t, i) {
+    var url = '/therapist/?id=' + encodeURIComponent(t.id);
+    var quick = t.sample ? '' : (t.email ? '<a class="btn ghost" style="min-height:40px;padding:8px 14px" href="mailto:' + esc(t.email) + '">Email</a>' : '') +
+      (t.phone ? '<a class="btn ghost" style="min-height:40px;padding:8px 14px" href="tel:' + esc(String(t.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '');
+    return '<article class="card tcard" style="animation-delay:' + Math.min(i || 0, 10) * 60 + 'ms">' + avatar(t) +
+      '<div style="flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:7px">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="font-size:23px"><a href="' + url + '" style="color:#123049;text-decoration:none">' + esc(t.name) + '</a></h2>' +
+      (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Verified</span>') + '</div>' +
+      '<p class="tiny" style="margin:0">' + esc(t.designation) + (t.yearsInPractice ? ' · ' + esc(t.yearsInPractice) + (t.yearsInPractice == 1 ? ' yr' : ' yrs') + ' in practice' : '') + ' · ' + where(t) + '</p>' +
+      '<p class="muted" style="margin:0">' + esc(t.summary || '') + '</p>' +
+      '<div class="chips" style="gap:6px">' + arr(t.issues).slice(0, 4).map(function (x) { return '<span class="badge grey">' + esc(x) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="fee"><p class="feebig" style="margin:0">' + fee(t) + '</p><p class="tiny" style="margin:0">per ' + esc(t.sessionLength || 50) + '-min session · no HST</p>' +
+      (t.lowCostSpots > 0 ? '<p style="margin:0;font-weight:600;color:#0F7A6E;font-size:14px">' + esc(t.lowCostSpots) + ' low-cost spot' + (t.lowCostSpots > 1 ? 's' : '') + ' open</p>' : '<p class="tiny" style="margin:0">Reduced-fee spots full</p>') +
+      '<a class="btn" href="' + url + '">View profile</a>' + (quick ? '<div style="display:flex;gap:8px">' + quick + '</div>' : '') + '</div></article>';
+  }
+
+  // Short list of matching therapists for concern and city pages.
+  function embed(opts) {
+    var box = document.getElementById(opts.target);
+    if (!box) return;
+    load().then(function (all) {
+      var list = all.filter(function (t) {
+        if (opts.issue && arr(t.issues).indexOf(opts.issue) < 0 && hay(t).indexOf(lc(opts.issue)) < 0) return false;
+        if (opts.type && arr(t.sessionTypes).indexOf(opts.type) < 0) return false;
+        if (opts.online && !online(t)) return false;
+        if (opts.city && lc(t.city).indexOf(lc(opts.city)) < 0 && !online(t)) return false;
+        return true;
+      }).sort(function (a, b) { return a.feeLow - b.feeLow; });
+      var real = all.some(function (t) { return !t.sample; });
+      var note = real ? '' : '<p class="sample" style="margin:0">We\'re onboarding our first therapists. These are sample profiles showing how listings will look.</p>';
+      box.innerHTML = note + (list.length ? list.slice(0, opts.limit || 5).map(card).join('') :
+        '<div class="card" style="text-align:center;border-style:dashed">No matching therapists yet. <a href="/therapists/">See everyone</a> or try online sessions.</div>') +
+        '<p style="margin:6px 0 0"><a class="btn ghost" href="' + esc(opts.more || '/therapists/') + '">See all matching therapists</a></p>';
+    });
+  }
+
   function search() {
     var form = document.getElementById('filters');
     var params = new URLSearchParams(location.search);
@@ -92,19 +129,7 @@ var CT = (function () {
         box.innerHTML = '<div class="card" style="text-align:center;border-style:dashed">No one matches all of those filters yet. Try a higher fee limit, online sessions or fewer filters.</div>';
         return;
       }
-      box.innerHTML = list.map(function (t, i) {
-        var url = '/therapist/?id=' + encodeURIComponent(t.id);
-        return '<article class="card tcard" style="animation-delay:' + Math.min(i, 10) * 60 + 'ms">' + avatar(t) +
-          '<div style="flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:7px">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="font-size:23px"><a href="' + url + '" style="color:#123049;text-decoration:none">' + esc(t.name) + '</a></h2>' +
-          (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Verified</span>') + '</div>' +
-          '<p class="tiny" style="margin:0">' + esc(t.designation) + ' · ' + where(t) + '</p>' +
-          '<p class="muted" style="margin:0">' + esc(t.summary || '') + '</p>' +
-          '<div class="chips" style="gap:6px">' + arr(t.issues).slice(0, 4).map(function (x) { return '<span class="badge grey">' + esc(x) + '</span>'; }).join('') + '</div></div>' +
-          '<div class="fee"><p class="feebig" style="margin:0">' + fee(t) + '</p><p class="tiny" style="margin:0">per ' + esc(t.sessionLength || 50) + '-min session · no HST</p>' +
-          (t.lowCostSpots > 0 ? '<p style="margin:0;font-weight:600;color:#0F7A6E;font-size:14px">' + esc(t.lowCostSpots) + ' low-cost spot' + (t.lowCostSpots > 1 ? 's' : '') + ' open</p>' : '<p class="tiny" style="margin:0">Reduced-fee spots full</p>') +
-          '<a class="btn" href="' + url + '">View profile</a></div></article>';
-      }).join('');
+      box.innerHTML = list.map(card).join('');
     }
   }
 
@@ -117,53 +142,57 @@ var CT = (function () {
         box.innerHTML = '<div class="card" style="text-align:center;padding:40px"><h1 style="font-size:30px;margin-bottom:10px">Profile not found</h1><p class="muted">This therapist may no longer be listed.</p><a class="btn" href="/therapists/">Back to search</a></div>';
         return;
       }
-      document.title = t.name + ', ' + t.designation + ' | Cheap Therapy';
-      function lines(a) { return arr(a).map(esc).join('<br>') || '—'; }
-      var first = esc((t.name || '').split(' ')[0]);
+      document.title = t.name + ', ' + t.designation + (t.city ? ' in ' + t.city : '') + ' | Cheap Therapy';
+      var first = t.sample ? 'this therapist' : esc((t.name || '').split(' ')[0]);
+      function list(a) { return arr(a).length ? '<ul class="plist">' + arr(a).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="muted" style="margin:0">Not specified</p>'; }
+      function sec(title, inner) { return '<section class="card" style="padding:28px"><h2 style="font-size:22px;margin-bottom:12px">' + title + '</h2>' + inner + '</section>'; }
+      function row(k, v) { return v ? '<div class="prow"><span class="muted">' + k + '</span><strong>' + v + '</strong></div>' : ''; }
       var contact = [];
       if (t.sample) {
         contact.push('<p class="sample" style="margin:0">This is a sample profile. Real therapists are being added now.</p><a class="btn" href="/for-therapists/">Therapists: create your profile</a>');
       } else {
         if (t.bookingUrl) contact.push('<a class="btn" href="' + esc(t.bookingUrl) + '" rel="noopener" target="_blank">' + (t.freeConsult ? 'Book a free consultation' : 'Book a session') + '</a>');
-        if (t.email) contact.push('<a class="btn' + (t.bookingUrl ? ' ghost' : '') + '" href="mailto:' + esc(t.email) + '">Email ' + first + '</a>');
+        if (t.email) contact.push('<a class="btn' + (t.bookingUrl ? ' ghost' : '') + '" href="mailto:' + esc(t.email) + '?subject=' + encodeURIComponent('Therapy inquiry from Cheap Therapy') + '">Email ' + first + '</a>');
         if (t.phone) contact.push('<a class="btn ghost" href="tel:' + esc(String(t.phone).replace(/[^0-9+]/g, '')) + '">Call ' + esc(t.phone) + '</a>');
         if (t.website) contact.push('<a href="' + esc(t.website) + '" rel="noopener" target="_blank">Visit website</a>');
       }
       var specs = arr(t.specialties);
+      var other = arr(t.issues).filter(function (x) { return specs.indexOf(x) < 0; });
       box.innerHTML =
         (t.sample ? '<p class="sample" style="margin:0 0 16px">Sample profile: this shows how listings look. The details are illustrative, not a real therapist.</p>' : '') +
         '<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">' +
-        '<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">' +
+        '<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px">' +
         '<section class="card" style="display:flex;flex-wrap:wrap;gap:26px;padding:30px">' + avatar(t, 150) +
         '<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px"><h1 style="font-size:40px">' + esc(t.name) + (t.pronouns ? ' <span class="muted" style="font:500 18px Inter,sans-serif">(' + esc(t.pronouns) + ')</span>' : '') + '</h1>' +
         '<p class="muted" style="margin:0">' + esc(t.designation) + ' · ' + where(t) + '</p>' +
-        (t.supervised && t.supervisor ? '<p class="muted" style="margin:0">Supervised by ' + esc(t.supervisor) + '</p>' : '') +
-        '<div class="chips" style="gap:8px">' + (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Registration verified · ' + esc(t.college) + ' #' + esc(t.registration) + '</span>') +
+        '<div class="chips" style="gap:8px">' + (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Registration verified</span>') +
         (t.lowCostSpots > 0 ? '<span class="badge">' + esc(t.lowCostSpots) + ' low-cost spots open</span>' : '') +
-        (t.freeConsult ? '<span class="badge grey">Free 15-min consultation</span>' : '') + '</div></div></section>' +
-        '<section class="card" style="padding:30px"><h2 style="font-size:26px;margin-bottom:12px">About ' + first + '</h2><div class="prose">' +
-        esc(t.bio || '').split('\n').filter(Boolean).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></section>' +
-        (specs.length ? '<section class="card" style="padding:30px"><h2 style="font-size:22px;margin-bottom:12px">Top specialties</h2><div class="chips">' + specs.map(function (s) { return '<span class="badge" style="font-size:15px;padding:8px 14px">' + esc(s) + '</span>'; }).join('') + '</div></section>' : '') +
-        '<section class="card grid" style="padding:30px">' +
-        '<div><h3 style="font-size:16px;margin-bottom:8px">Concerns</h3><p class="muted" style="margin:0">' + lines(t.issues) + '</p></div>' +
-        '<div><h3 style="font-size:16px;margin-bottom:8px">Approaches</h3><p class="muted" style="margin:0">' + lines(t.approaches) + '</p></div>' +
-        '<div><h3 style="font-size:16px;margin-bottom:8px">Who I see</h3><p class="muted" style="margin:0">' + lines(arr(t.ages).concat(arr(t.sessionTypes))) + '</p>' +
-        (arr(t.communities).length ? '<h3 style="font-size:16px;margin:14px 0 8px">Communities</h3><p class="muted" style="margin:0">' + lines(t.communities) + '</p>' : '') + '</div>' +
-        '<div><h3 style="font-size:16px;margin-bottom:8px">Details</h3><p class="muted" style="margin:0">Languages: ' + esc(arr(t.languages).join(', ')) + '<br>Formats: ' + esc(arr(t.formats).join(', ')) +
-        (t.hours ? '<br>Hours: ' + esc(t.hours) : '') + (t.faith ? '<br>Faith-informed: ' + esc(t.faith) : '') + '</p></div></section>' +
+        (t.freeConsult ? '<span class="badge grey">Free 15-min consultation</span>' : '') + (online(t) ? '<span class="badge grey">Offers online sessions</span>' : '') + '</div>' +
+        (t.summary ? '<p style="margin:4px 0 0;font:500 20px/1.45 Fraunces,Georgia,serif;color:#123049">' + esc(t.summary) + '</p>' : '') + '</div></section>' +
+        sec('About ' + first, '<div class="prose">' + esc(t.bio || '').split('\n').filter(Boolean).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>') +
+        sec('Specialties and expertise', (specs.length ? '<p class="tiny" style="margin:0 0 8px">Top specialties</p><div class="chips" style="margin-bottom:16px">' + specs.map(function (x) { return '<span class="badge" style="font-size:15px;padding:8px 14px">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+          (other.length ? '<p class="tiny" style="margin:0 0 6px">Also works with</p>' + list(other) : '')) +
+        '<div class="grid">' +
+        sec('Client focus', '<p class="tiny" style="margin:0 0 4px">Ages</p>' + list(t.ages) + (arr(t.communities).length ? '<p class="tiny" style="margin:12px 0 4px">Communities</p>' + list(t.communities) : '') +
+          '<p class="tiny" style="margin:12px 0 4px">Languages</p>' + list(t.languages) + (t.faith ? '<p class="tiny" style="margin:12px 0 4px">Faith-informed</p>' + list([t.faith]) : '')) +
+        sec('Treatment approach', '<p class="tiny" style="margin:0 0 4px">Types of therapy</p>' + list(t.approaches) +
+          '<p class="tiny" style="margin:12px 0 4px">Modality</p>' + list(t.sessionTypes) + '<p class="tiny" style="margin:12px 0 4px">Formats</p>' + list(t.formats)) +
+        '</div>' +
+        sec('Qualifications', row('Designation', esc(t.designation)) + row('Regulatory college', t.sample ? '' : esc(t.college)) + row('Registration #', t.sample ? '' : esc(t.registration)) +
+          row('Years in practice', esc(t.yearsInPractice || '')) + row('Education', esc(t.education || '')) + row('Clinical supervisor', t.supervised ? esc(t.supervisor || '') : '')) +
         '<p class="tiny" style="margin:0">Cheap Therapy does not show reviews or testimonials, in line with the advertising rules for regulated health professionals in Ontario. Bookings and cancellations are arranged directly with the therapist.</p></div>' +
         '<aside style="flex:1 1 320px;max-width:390px;min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:84px">' +
-        '<section class="card" style="border:2px solid #1B5FAD;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Fees</h2>' +
-        '<div style="display:flex;justify-content:space-between"><span class="muted">Reduced fee</span><strong>' + fee(t) + '</strong></div>' +
-        (t.standardFee ? '<div style="display:flex;justify-content:space-between"><span class="muted">Standard session</span><strong>$' + esc(t.standardFee) + '</strong></div>' : '') +
-        (t.couplesFee ? '<div style="display:flex;justify-content:space-between"><span class="muted">Couples session</span><strong>$' + esc(t.couplesFee) + '</strong></div>' : '') +
-        '<div style="display:flex;justify-content:space-between"><span class="muted">Session length</span><strong>' + esc(t.sessionLength || 50) + ' min</strong></div>' +
+        '<section class="card" style="border:2px solid #1B5FAD;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Finances</h2>' +
+        row('Reduced fee', fee(t)) + row('Standard session', t.standardFee ? '$' + esc(t.standardFee) : '') + row('Couples session', t.couplesFee ? '$' + esc(t.couplesFee) : '') +
+        row('Session length', esc(t.sessionLength || 50) + ' min') +
         (arr(t.payment).length ? '<p class="tiny" style="margin:0">Payment: ' + esc(arr(t.payment).join(', ')) + '</p>' : '') +
+        (arr(t.insurers).length ? '<p class="tiny" style="margin:0">Direct billing: ' + esc(arr(t.insurers).join(', ')) + '</p>' : '') +
         '<p class="tiny" style="margin:0">Set by the therapist. Psychotherapy from regulated professionals is HST-exempt in Ontario. Check your benefits plan for coverage.</p></section>' +
         '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Contact ' + first + '</h2>' + contact.join('') +
         '<p class="tiny" style="margin:0">You contact the therapist directly; we never see your messages. Please don\'t share detailed health information in a first message.</p></section>' +
+        (t.city || t.address ? '<section class="card"><h2 style="font-size:20px;margin-bottom:8px">Location</h2><p class="muted" style="margin:0">' + esc(t.address || '') + (t.address ? '<br>' : '') + esc(t.city || '') + (t.city ? ', ON' : '') + (online(t) ? '<br>Also available online across Ontario' : '') + '</p></section>' : '') +
         '<p class="small" style="margin:0;color:#6B3A00;background:#FFF1DE;padding:14px;border-radius:14px">In crisis? Call or text 9-8-8 any time, or 911 in an emergency.</p></aside></div>';
     });
   }
-  return { search: search, profile: profile };
+  return { search: search, profile: profile, embed: embed };
 })();

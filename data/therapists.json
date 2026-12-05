@@ -65,7 +65,10 @@
    "Farsi"
   ],
   "gender": "Woman",
-  "summary": "Practical, warm support for worry, stress and big life changes."
+  "summary": "Practical, warm support for worry, stress and big life changes.",
+  "yearsInPractice": 2,
+  "education": "MA, Counselling Psychology",
+  "insurers": []
  },
  {
   "active": true,
@@ -129,7 +132,10 @@
    "French"
   ],
   "gender": "Man",
-  "summary": "Steady, unhurried space to work through low mood, loss and exhaustion."
+  "summary": "Steady, unhurried space to work through low mood, loss and exhaustion.",
+  "yearsInPractice": 9,
+  "education": "MSW",
+  "insurers": []
  },
  {
   "active": true,
@@ -197,7 +203,14 @@
    "Hindi"
   ],
   "gender": "Woman",
-  "summary": "Helping couples and families communicate and reconnect."
+  "summary": "Helping couples and families communicate and reconnect.",
+  "yearsInPractice": 12,
+  "education": "MSW",
+  "insurers": [
+   "Sun Life",
+   "Manulife",
+   "Green Shield"
+  ]
  },
  {
   "active": true,
@@ -265,7 +278,10 @@
    "Cantonese"
   ],
   "gender": "Non-binary",
-  "summary": "Low-cost online sessions for students and young adults."
+  "summary": "Low-cost online sessions for students and young adults.",
+  "yearsInPractice": 1,
+  "education": "MEd, Counselling (in progress)",
+  "insurers": []
  },
  {
   "active": true,
@@ -331,7 +347,13 @@
    "Arabic"
   ],
   "gender": "Man",
-  "summary": "Evidence-based treatment for trauma, OCD and panic."
+  "summary": "Evidence-based treatment for trauma, OCD and panic.",
+  "yearsInPractice": 15,
+  "education": "PhD, Clinical Psychology",
+  "insurers": [
+   "Sun Life",
+   "Canada Life"
+  ]
  },
  {
   "active": true,
@@ -400,7 +422,10 @@
    "Spanish"
   ],
   "gender": "Woman",
-  "summary": "Compassionate support for body image, eating and big emotions."
+  "summary": "Compassionate support for body image, eating and big emotions.",
+  "yearsInPractice": 7,
+  "education": "MA, Psychotherapy",
+  "insurers": []
  },
  {
   "active": true,
@@ -465,7 +490,10 @@
    "Punjabi"
   ],
   "gender": "Man",
-  "summary": "Non-judgmental help with substance use, gambling and anger."
+  "summary": "Non-judgmental help with substance use, gambling and anger.",
+  "yearsInPractice": 3,
+  "education": "MA, Counselling Psychology",
+  "insurers": []
  },
  {
   "active": true,
@@ -528,6 +556,9 @@
    "Portuguese"
   ],
   "gender": "Woman",
-  "summary": "Support through fertility, pregnancy and the early parenting years."
+  "summary": "Support through fertility, pregnancy and the early parenting years.",
+  "yearsInPractice": 6,
+  "education": "MA, Couple and Family Therapy",
+  "insurers": []
  }
 ]
