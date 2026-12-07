@@ -298,7 +298,7 @@ def build_for_therapists():
     js = """<script>
 document.getElementById('signup').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=document.getElementById('signupmsg'),b=f.querySelector('button');
 b.disabled=true;m.textContent='Sending…';fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
-.then(function(r){if(!r.ok)throw 0;f.reset();m.style.color='#14477F';m.innerHTML='Thanks! We received your details. <strong>Last step:</strong> <a href="https://buy.stripe.com/9B64gA5tOcUr5no6ly2sM00">start your $19/month listing subscription</a>. Your profile goes live once we verify your registration.';})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.style.color='#14477F';m.innerHTML='Thanks! We received your details. <strong>Last step:</strong> <a href="https://buy.stripe.com/bJe28s0kJ5Or25a6rg2B200">start your $19/month listing subscription</a>. Your profile goes live once we verify your registration.';})
 .catch(function(){m.style.color='#9A2B1D';m.textContent='Sorry, something went wrong. Please try again later.';}).finally(function(){b.disabled=false;});});
 </script>"""
     page("for-therapists", "List your practice | Cheap Therapy for Ontario therapists",
