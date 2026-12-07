@@ -2,7 +2,7 @@
 """Cheap Therapy blog. Usage: python3 build_blog.py <repo>"""
 import html, json, os, sys
 sys.argv = [sys.argv[0], sys.argv[1]]
-import build as b
+import build as b, glob, datetime
 
 DATE = "2026-12-05"
 DATE_H = "December 5, 2026"
@@ -134,19 +134,33 @@ POSTS = [
 ]
 
 
+# Extra posts live as JSON files in posts/ (one per article) so new ones can be added without editing this file.
+# Fields: slug, tag, title, desc, body (HTML), date (YYYY-MM-DD), therapists (bool, optional).
+_extra = []
+for _f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "posts", "*.json")):
+    _extra.append(json.load(open(_f, encoding="utf-8")))
+_extra.sort(key=lambda p: p.get("date", DATE), reverse=True)
+POSTS = _extra + POSTS
+
+
+def _human(d):
+    return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+
+
 def article(p):
     cta = CTA_T if p.get("therapists") else CTA
     url = f"{SITE}/blog/{p['slug']}/"
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
-                     "datePublished": DATE, "author": {"@type": "Organization", "name": "Cheap Therapy"},
+                     "datePublished": p.get("date", DATE), "author": {"@type": "Organization", "name": "Cheap Therapy"},
                      "publisher": {"@type": "Organization", "name": "Cheap Therapy"}, "mainEntityOfPage": url})
-    others = [o for o in POSTS if o["slug"] != p["slug"]][:3]
+    same = [o for o in POSTS if o["slug"] != p["slug"] and bool(o.get("therapists")) == bool(p.get("therapists"))]
+    others = (same + [o for o in POSTS if o["slug"] != p["slug"] and o not in same])[:3]
     rel = "".join(f'<a class="card tile" href="/blog/{o["slug"]}/">{html.escape(o["title"])}</a>' for o in others)
     body = f"""<section class="hero"><div class="wrap" style="max-width:860px;padding-top:56px;padding-bottom:150px">
 <p style="margin:0 0 12px"><a href="/blog/">← All articles</a> · <span class="badge">{p['tag']}</span></p>
 <h1 style="font-size:46px">{html.escape(p['title'])}</h1>
 <p class="muted" style="margin:14px 0 0;font-size:18px">{html.escape(p['desc'])}</p>
-<p class="tiny" style="margin:12px 0 0">Cheap Therapy team · {DATE_H}</p></div></section>
+<p class="tiny" style="margin:12px 0 0">Cheap Therapy team · {_human(p.get("date", DATE))}</p></div></section>
 <article class="wrap prose" style="max-width:760px;margin-top:-40px;position:relative;z-index:2">{p['body']}{cta}
 <p class="tiny">This article is general information, not medical, legal or tax advice. If you are in crisis, call or text 9-8-8, or call 911 in an emergency.</p></article>
 <section class="band"><div class="wrap" style="max-width:860px"><h2 style="font-size:26px;margin-bottom:14px">Keep reading</h2><div class="grid">{rel}</div></div></section>"""
@@ -164,10 +178,13 @@ def index():
            extra_head=f'<link rel="canonical" href="{SITE}/blog/">')
 
 
+LASTMOD = {f"/blog/{p['slug']}/": p.get("date", DATE) for p in POSTS}
+
+
 def sitemap(out):
     urls = ["/", "/therapists/", "/for-therapists/", "/about/", "/contact/", "/privacy/", "/blog/"] + [f"/{t[0]}/" for t in b.TOPICS] + [f"/blog/{p['slug']}/" for p in POSTS]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-          "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+          "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, DATE)}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(out, "sitemap.xml"), "w").write(xml)
     open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
 

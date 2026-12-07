@@ -156,6 +156,16 @@ def profile():
            scripts='<script src="/assets/directory.js?v=3"></script><script>CT.profile();</script>')
 
 
+def therapist_guides():
+    import build_blog as blog
+    ps = [p for p in blog.POSTS if p.get("therapists")][:6]
+    if not ps:
+        return ""
+    import html as _h
+    tiles = "".join(f'<a class="card tile" href="/blog/{p["slug"]}/">{_h.escape(p["title"])}</a>' for p in ps)
+    return f'<section class="band"><div class="wrap" style="max-width:1000px"><h2 style="font-size:32px;margin-bottom:14px">Guides for Ontario therapists</h2><div class="grid">{tiles}</div></div></section>'
+
+
 def for_therapists():
     step_btns = lambda back, nxt: (('<button type="button" class="btn ghost" data-back>Back</button>' if back else '<span></span>') +
                                    (f'<button type="button" class="btn" data-next>{nxt}</button>' if nxt else '<button type="submit" class="btn">Submit my profile</button>'))
@@ -283,7 +293,7 @@ def for_therapists():
 <p id="signupmsg" role="status" class="small" style="margin:0"></p>
 </form></div></section>
 
-<section class="band white"><div class="wrap" style="max-width:860px"><h2 style="font-size:36px;margin-bottom:10px">Questions</h2>
+{therapist_guides()}<section class="band white"><div class="wrap" style="max-width:860px"><h2 style="font-size:36px;margin-bottom:10px">Questions</h2>
 <details><summary>Who can list?</summary><p class="muted">Any registered professional practising in Ontario, whether you're new in practice or established, including those in supervised practice: Registered Psychotherapists, RP (Qualifying), psychologists, psychological associates and registered social workers.</p></details>
 <details><summary>Do I have to offer low-cost sessions?</summary><p class="muted">No. Any registered therapist can list at their own rates. People come here looking for affordable care, so profiles with reduced-fee or sliding-scale spots stand out in search.</p></details>
 <details><summary>Who handles bookings and cancellations?</summary><p class="muted">You do. Clients contact you directly and your own booking and cancellation policies apply. We don't take part in the therapy relationship.</p></details>
