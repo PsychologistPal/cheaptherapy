@@ -24,7 +24,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
   if (bytes.length > 2000000) return json({ ok: false, error: 'photo_too_large' }, 413);
   p.receivedAt = new Date().toISOString();
-  const id = `${p.receivedAt}:${crypto.randomUUID()}`;
+  p.ref = crypto.randomUUID(); // also sent to Stripe as client_reference_id, to match the payment to this profile
+  const id = `${p.receivedAt}:${p.ref}`;
   p.photoKey = `photo:${id}`;
   await env.LEADS.put(p.photoKey, bytes, { metadata: { contentType: `image/${m[1]}`, name: p.name } });
   await env.LEADS.put(`profile:${id}`, JSON.stringify(p));
@@ -32,7 +33,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (env.NOTIFY) {
     waitUntil(env.NOTIFY.fetch('https://notify.internal/', { method: 'POST', body: JSON.stringify(p) }).catch(() => {}));
   }
-  return json({ ok: true });
+  return json({ ok: true, ref: p.ref });
 }
 
 function json(body, status = 200) {

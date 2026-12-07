@@ -314,9 +314,9 @@ img.onerror=function(){pf.value='';m.style.color='#9A2B1D';m.textContent='We cou
 f.addEventListener('submit',function(e){e.preventDefault();if(!valid(steps[i]))return;if(!photoData){m.style.color='#9A2B1D';m.textContent='Please add a profile photo (step 1).';return;}var d={},fd=new FormData(f);fd.delete('photoFile');fd.forEach(function(v,k){if(d[k]!==undefined){d[k]=[].concat(d[k],v)}else d[k]=v});d.photoData=photoData;
 ['issues','approaches','ages','sessionTypes','communities','languages','formats','payment'].forEach(function(k){if(d[k]!==undefined)d[k]=[].concat(d[k])});
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.style.color='#0F3D66';m.textContent='Sending…';
-fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
+fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(res){var pay='STRIPE?prefilled_email='+encodeURIComponent(d.email||'')+(res&&res.ref?'&client_reference_id='+encodeURIComponent(res.ref):'');
 steps.forEach(function(s){s.hidden=true});document.querySelector('.steps').hidden=true;lab.hidden=true;m.style.color='#0F3D66';
-m.innerHTML='<strong style="font-size:20px;font-family:Fraunces,Georgia,serif">Thank you! Your profile is in.</strong><br>Last step: <a class="btn" style="margin:14px 0" href="STRIPE">Start my $PRICE/month membership</a><br>We\\'ll verify your registration and email you when your profile is live.';})
+m.innerHTML='<strong style="font-size:20px;font-family:Fraunces,Georgia,serif">Thank you! Your profile is in.</strong><br>Last step: <a class="btn" style="margin:14px 0" href="\'+pay+\'">Start my $PRICE/month membership</a><br>We\\'ll verify your registration and email you when your profile is live.';})
 .catch(function(){m.style.color='#9A2B1D';m.textContent='Sorry, something went wrong. Please try again in a moment.';}).finally(function(){btn.disabled=false;});});})();
 </script>""".replace("STRIPE", STRIPE).replace("$PRICE", "$" + PRICE)
     b.page("for-therapists", "List your practice | Cheap Therapy for Ontario therapists",
