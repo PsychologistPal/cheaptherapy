@@ -5,7 +5,7 @@ sys.argv = [sys.argv[0], sys.argv[1]]
 import build as b
 from lists import *
 
-STRIPE = "https://buy.stripe.com/bJe28s0kJ5Or25a6rg2B200"
+STRIPE = "https://buy.stripe.com/7sYfZiebz2Cf8ty9Ds2B201"
 PRICE = os.environ.get("LISTING_PRICE", "39")
 e = html.escape
 
