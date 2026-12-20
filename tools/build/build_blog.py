@@ -182,7 +182,14 @@ LASTMOD = {f"/blog/{p['slug']}/": p.get("date", DATE) for p in POSTS}
 
 
 def sitemap(out):
-    urls = ["/", "/therapists/", "/for-therapists/", "/about/", "/contact/", "/privacy/", "/blog/"] + [f"/{t[0]}/" for t in b.TOPICS] + [f"/blog/{p['slug']}/" for p in POSTS]
+    urls = ["/", "/therapists/", "/for-therapists/", "/about/", "/contact/", "/privacy/", "/terms/", "/blog/"] + [f"/{t[0]}/" for t in b.TOPICS] + [f"/blog/{p['slug']}/" for p in POSTS]
+    # keep pages listed by other build scripts (city pages and so on), with their dates
+    import re as _re
+    _old = os.path.join(out, "sitemap.xml")
+    if os.path.exists(_old):
+        for _loc, _mod in _re.findall(r"<loc>" + _re.escape(SITE) + r"(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", open(_old).read()):
+            if _loc not in urls:
+                urls.append(_loc); LASTMOD.setdefault(_loc, _mod)
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, DATE)}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(out, "sitemap.xml"), "w").write(xml)
