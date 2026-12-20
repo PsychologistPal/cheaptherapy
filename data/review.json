@@ -1,0 +1,5 @@
+{
+  "_note": "Verification log. approved: ref -> {verifiedOn, register, note}. rejected: ref -> {on, reason}. Updated by the daily verification task.",
+  "approved": {},
+  "rejected": {}
+}
