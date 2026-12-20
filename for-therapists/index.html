@@ -13,7 +13,7 @@
 <p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0F4E8C">For Ontario therapists</p>
 <h1 style="font-size:56px">More clients, at half the price of the big directories.</h1>
 <p class="muted" style="font-size:19px;margin:0;max-width:580px">New in practice, building a caseload, or just have open spots? Cheap Therapy sends you people who are actively looking and already know your fee. Keep 100% of what you charge, keep your own booking tools.</p>
-<div class="chips"><a class="btn" href="#join">Create my profile</a><a class="btn ghost" href="#pricing">$19/month · see details</a></div></div>
+<div class="chips"><a class="btn" href="#join">Create my profile</a><a class="btn ghost" href="#pricing">Founding offer: 6 months free</a></div></div>
 <div class="card" style="flex:1 1 330px;display:flex;flex-direction:column;gap:12px;padding:28px">
 <h2 style="font-size:22px">What you get</h2>
 <p class="muted" style="margin:0">A full profile like the big directories: photo, personal statement, specialties, concerns, approaches, ages, languages, fees, sliding scale, formats, benefits and your contact links.</p>
@@ -47,9 +47,9 @@
 <section class="band white" id="pricing"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
 <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:40px">One simple price</h2>
 <p class="muted" style="margin:0;font-size:17px">A flat monthly membership. No contract, no commission, no fee per client. Clients pay you directly.</p>
-<p class="muted" style="margin:0;font-size:17px"><strong>Billing:</strong> after you submit your profile you start your membership through Stripe's secure checkout. It renews monthly and you can cancel anytime; your profile stays up until the end of the paid month.</p></div>
+<p class="muted" style="margin:0;font-size:17px"><strong>Founding members:</strong> the first 50 therapists who join get their first 6 months free. No credit card to start. Before the free period ends we'll email you a link to continue at $19/month, or you can simply let your listing lapse. There's nothing to cancel.</p></div>
 <div class="card" style="flex:999 1 420px;padding:32px;display:flex;flex-direction:column;gap:14px;border:2px solid #1B5FAD">
-<h3 style="font-size:20px">Cheap Therapy membership</h3><p style="margin:0;font:600 52px Fraunces,Georgia,serif">$19<span class="muted" style="font:500 18px Inter,sans-serif"> CAD / month</span></p>
+<span class="badge sand" style="align-self:flex-start">Founding offer · first 50 therapists</span><h3 style="font-size:20px">Cheap Therapy membership</h3><p style="margin:0;font:600 52px Fraunces,Georgia,serif">$0<span class="muted" style="font:500 18px Inter,sans-serif"> for 6 months</span></p><p class="muted" style="margin:0">Then $19 CAD / month. No card needed to start.</p>
 <ul class="muted" style="margin:0;padding-left:20px;line-height:1.9"><li>Full profile in the directory</li><li>Shown in searches by concern, fee, language, age and more</li><li>Direct contact from clients</li><li>Update your fees and open spots anytime</li></ul>
 <a class="btn" href="#join">Create my profile</a></div></div></section>
 
@@ -165,6 +165,6 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!valid(steps[i]))r
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.style.color='#0F3D66';m.textContent='Sending…';
 fetch('/api/therapist-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(res){var pay='https://buy.stripe.com/bJe28s0kJ5Or25a6rg2B200?prefilled_email='+encodeURIComponent(d.email||'')+(res&&res.ref?'&client_reference_id='+encodeURIComponent(res.ref):'');
 steps.forEach(function(s){s.hidden=true});document.querySelector('.steps').hidden=true;lab.hidden=true;m.style.color='#0F3D66';
-m.innerHTML='<strong style="font-size:20px;font-family:Fraunces,Georgia,serif">Thank you! Your profile is in.</strong><br>Last step: <a class="btn" style="margin:14px 0" href="'+pay+'">Start my $19/month membership</a><br>We\'ll verify your registration and email you when your profile is live.';})
+m.innerHTML='<strong style="font-size:20px;font-family:Fraunces,Georgia,serif">Thank you! Your profile is in.</strong><br>As a founding member, your first 6 months are free. There\'s nothing to pay now.<br>We\'ll verify your registration on your college\'s public register and email you when your profile is live.';})
 .catch(function(){m.style.color='#9A2B1D';m.textContent='Sorry, something went wrong. Please try again in a moment.';}).finally(function(){btn.disabled=false;});});})();
 </script></body></html>
