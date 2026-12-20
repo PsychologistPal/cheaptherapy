@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Cheap Therapy v2 pages. Usage: LISTING_PRICE=19 python3 build_v2.py <repo>"""
+"""Cheap Therapy v2 pages. Usage: LISTING_PRICE=39 python3 build_v2.py <repo>"""
 import html, os, sys
 sys.argv = [sys.argv[0], sys.argv[1]]
 import build as b
 from lists import *
 
 STRIPE = "https://buy.stripe.com/bJe28s0kJ5Or25a6rg2B200"
-PRICE = os.environ.get("LISTING_PRICE", "19")
+PRICE = os.environ.get("LISTING_PRICE", "39")
 e = html.escape
 
 

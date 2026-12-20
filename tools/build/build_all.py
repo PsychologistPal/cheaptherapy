@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the whole Cheap Therapy site. Usage: LISTING_PRICE=19 python3 build_all.py <repo>"""
+"""Builds the whole Cheap Therapy site. Usage: LISTING_PRICE=39 python3 build_all.py <repo>"""
 import html, json, os, shutil, sys
 
 OUT = os.path.abspath(sys.argv[1])
