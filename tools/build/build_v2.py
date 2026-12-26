@@ -50,6 +50,7 @@ def home():
 <input type="hidden" name="max" id="maxfield" value="0">
 <button class="btn" type="submit" style="align-self:flex-end">Find a therapist</button></form>
 <div class="chips" style="justify-content:center;align-items:center" id="homefees"><span class="small" style="font-weight:600;color:#0F3D66">Max per session:</span>{fee_pills()}</div>
+<p style="margin:4px 0 0;font-size:18px">Can’t pay right now? <a href="/find-help/" style="font-weight:600">Get a free help plan in two minutes</a></p>
 <div class="trust"><span>Free for clients</span><span>Prices shown upfront</span><span>No HST on psychotherapy</span><span>Book directly, no account</span></div>
 </div></section>
 

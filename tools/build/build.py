@@ -144,7 +144,7 @@ def page(path, title, desc, body, extra_head="", scripts="", og_type="website"):
 <a class="skip" href="#main">Skip to content</a>
 <div class="crisis">In crisis or thinking about suicide? Call or text <strong>9-8-8</strong> any time, or call 911 in an emergency.</div>
 <header class="site"><div class="wrap"><a class="logo" href="/"><span class="mark">{HEART}</span>Cheap Therapy</a>
-<nav class="main" aria-label="Main"><a href="/therapists/">Find a therapist</a><a href="/therapists/?online=1">Online therapy</a><a href="/blog/">Guides</a><a href="/#fees">How fees work</a><a class="btn ghost" href="/for-therapists/">For therapists</a></nav></div></header>
+<nav class="main" aria-label="Main"><a href="/find-help/">Free help</a><a href="/therapists/">Find a therapist</a><a href="/therapists/?online=1">Online therapy</a><a href="/blog/">Guides</a><a href="/#fees">How fees work</a><a class="btn ghost" href="/for-therapists/">For therapists</a></nav></div></header>
 <main id="main">{body}</main>
 <footer class="site"><div class="wrap">
 <div class="fcols">
@@ -153,7 +153,7 @@ def page(path, title, desc, body, extra_head="", scripts="", og_type="website"):
 <a class="btn ghost" href="/therapists/" style="min-height:42px;padding:9px 18px">Find a therapist</a></div>
 <div><h2>Therapists by city</h2><ul>{cities}<li><a href="/therapists/?online=1">Online, all Ontario</a></li></ul></div>
 <div><h2>By concern</h2><ul>{topics}</ul></div>
-<div><h2>Resources</h2><ul><li><a href="/blog/">Guides and articles</a></li><li><a href="/blog/how-much-does-therapy-cost-in-ontario/">Therapy costs in Ontario</a></li><li><a href="/blog/is-therapy-covered-by-ohip/">Is therapy covered by OHIP?</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul>
+<div><h2>Resources</h2><ul><li><a href="/find-help/">Free help plan</a></li><li><a href="/blog/">Guides and articles</a></li><li><a href="/blog/how-much-does-therapy-cost-in-ontario/">Therapy costs in Ontario</a></li><li><a href="/blog/is-therapy-covered-by-ohip/">Is therapy covered by OHIP?</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul>
 <h2 style="margin-top:18px">For therapists</h2><ul><li><a href="/for-therapists/">List your practice</a></li><li><a href="/for-therapists/#pricing">Pricing</a></li><li><a href="/blog/how-to-get-more-therapy-clients-in-ontario/">Getting more clients</a></li></ul></div>
 </div>
 <p class="fnote">Cheap Therapy is a directory. We do not provide therapy, are not a crisis service, and are not affiliated with any regulatory college. In an emergency call 911; for suicide crisis support call or text 9-8-8.<br>© 2026 CheapTherapy.ca</p>
