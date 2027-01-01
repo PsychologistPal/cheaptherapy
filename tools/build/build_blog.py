@@ -3,15 +3,16 @@
 import html, json, os, sys
 sys.argv = [sys.argv[0], sys.argv[1]]
 import build as b, glob, datetime
+import theme
 
 DATE = "2026-12-05"
 DATE_H = "December 5, 2026"
 SITE = "https://cheaptherapy.ca"
 
-CTA = """<div class="card" style="margin:34px 0;padding:28px;background:linear-gradient(135deg,#EAF5FC,#E8F4F2);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+CTA = """<div class="card" style="margin:34px 0;padding:28px;background:#DCEBE3;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div style="max-width:520px"><h2 style="font-size:24px;margin-bottom:6px">Find affordable therapy in Ontario</h2><p class="muted" style="margin:0">Search registered therapists by concern and the most you can pay. Fees are on every profile, and it's free to use.</p></div>
 <a class="btn" href="/therapists/">Find a therapist</a></div>"""
-CTA_T = """<div class="card" style="margin:34px 0;padding:28px;background:linear-gradient(135deg,#FFF8EC,#EAF5F3);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+CTA_T = """<div class="card" style="margin:34px 0;padding:28px;background:#FFE9A8;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div style="max-width:520px"><h2 style="font-size:24px;margin-bottom:6px">List your practice on Cheap Therapy</h2><p class="muted" style="margin:0">Reach Ontarians who are actively looking for therapy and already know your fee. Flat monthly price, no commission.</p></div>
 <a class="btn" href="/for-therapists/">Create my profile</a></div>"""
 
@@ -152,16 +153,16 @@ def article(p):
     url = f"{SITE}/blog/{p['slug']}/"
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
                      "datePublished": p.get("date", DATE), "author": {"@type": "Organization", "name": "Cheap Therapy"},
-                     "publisher": {"@type": "Organization", "name": "Cheap Therapy"}, "mainEntityOfPage": url})
+                     "publisher": {"@type": "Organization", "name": "Cheap Therapy"}, "mainEntityOfPage": url, "image": SITE + "/assets/og.png", "dateModified": p.get("date", DATE), "inLanguage": "en-CA"})
     same = [o for o in POSTS if o["slug"] != p["slug"] and bool(o.get("therapists")) == bool(p.get("therapists"))]
     others = (same + [o for o in POSTS if o["slug"] != p["slug"] and o not in same])[:3]
     rel = "".join(f'<a class="card tile" href="/blog/{o["slug"]}/">{html.escape(o["title"])}</a>' for o in others)
-    body = f"""<section class="hero"><div class="wrap" style="max-width:860px;padding-top:56px;padding-bottom:150px">
-<p style="margin:0 0 12px"><a href="/blog/">← All articles</a> · <span class="badge">{p['tag']}</span></p>
-<h1 style="font-size:46px">{html.escape(p['title'])}</h1>
+    body = f"""<section class="hero"><div class="wrap" style="max-width:860px;padding-top:44px;padding-bottom:52px">
+{theme.crumbs([("Home", "/"), ("Guides", "/blog/"), (p["title"], f"/blog/{p['slug']}/")])}
+<h1 style="font-size:50px;margin-top:18px">{html.escape(p['title'])}</h1>
 <p class="muted" style="margin:14px 0 0;font-size:18px">{html.escape(p['desc'])}</p>
 <p class="tiny" style="margin:12px 0 0">Cheap Therapy team · {_human(p.get("date", DATE))}</p></div></section>
-<article class="wrap prose" style="max-width:760px;margin-top:-40px;position:relative;z-index:2">{p['body']}{cta}
+<article class="wrap prose" style="max-width:808px;padding-top:48px">{p['body']}{cta}
 <p class="tiny">This article is general information, not medical, legal or tax advice. If you are in crisis, call or text 9-8-8, or call 911 in an emergency.</p></article>
 <section class="band"><div class="wrap" style="max-width:860px"><h2 style="font-size:26px;margin-bottom:14px">Keep reading</h2><div class="grid">{rel}</div></div></section>"""
     b.page(f"blog/{p['slug']}", f"{p['title']} | Cheap Therapy", p["desc"], body,
@@ -169,13 +170,13 @@ def article(p):
 
 
 def index():
-    cards = "".join(f"""<a class="card" href="/blog/{p['slug']}/" style="text-decoration:none;color:#123049;display:flex;flex-direction:column;gap:10px;transition:transform .2s">
-<span class="badge" style="align-self:flex-start">{p['tag']}</span><h2 style="font-size:22px">{html.escape(p['title'])}</h2><p class="muted" style="margin:0">{html.escape(p['desc'])}</p><span style="color:#1B5FAD;font-weight:600">Read article →</span></a>""" for p in POSTS)
-    body = f"""<section class="hero"><div class="wrap" style="padding-top:64px;padding-bottom:160px;text-align:center">
-<h1 style="font-size:52px">The Cheap Therapy blog</h1><p class="muted" style="font-size:19px;max-width:640px;margin:14px auto 0">Plain-language guides to finding and paying for therapy in Ontario.</p></div></section>
-<section class="wrap" style="margin-top:-80px;position:relative;z-index:2;padding-bottom:64px"><div class="grid">{cards}</div></section>"""
-    b.page("blog", "Blog: affordable therapy in Ontario | Cheap Therapy", "Guides to finding and paying for therapy in Ontario: costs, sliding scale, OHIP, benefits and choosing a therapist.", body,
-           extra_head=f'<link rel="canonical" href="{SITE}/blog/">')
+    def cards(ps):
+        return '<div class="grid">' + "".join(f"""<a class="card tile" href="/blog/{p['slug']}/" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:22px">{html.escape(p['title'])}</h3><span class="muted" style="font:400 17px/1.5 var(--body)">{html.escape(p['desc'])}</span></a>""" for p in ps) + "</div>"
+    body = f"""<section class="hero"><div class="wrap" style="padding-top:60px;padding-bottom:56px"><h1 style="font-size:54px">Plain guides to paying for therapy in Ontario</h1>
+<p style="font-size:20px;max-width:640px;margin:16px 0 0">What it costs, what’s free, and what to ask before you book.</p></div></section>
+<section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:20px">Finding and paying for therapy</h2>{cards([p for p in POSTS if not p.get("therapists")])}</div></section>
+<section class="band white"><div class="wrap"><h2 style="font-size:34px;margin-bottom:20px">For therapists</h2>{cards([p for p in POSTS if p.get("therapists")])}</div></section>"""
+    b.page("blog", "Guides to affordable therapy in Ontario | Cheap Therapy", "Guides to finding and paying for therapy in Ontario: costs, sliding scale, OHIP, benefits and choosing a therapist.", body)
 
 
 LASTMOD = {f"/blog/{p['slug']}/": p.get("date", DATE) for p in POSTS}
@@ -183,13 +184,11 @@ LASTMOD = {f"/blog/{p['slug']}/": p.get("date", DATE) for p in POSTS}
 
 def sitemap(out):
     urls = ["/", "/therapists/", "/for-therapists/", "/about/", "/contact/", "/privacy/", "/terms/", "/blog/"] + [f"/{t[0]}/" for t in b.TOPICS] + [f"/blog/{p['slug']}/" for p in POSTS]
-    # keep pages listed by other build scripts (city pages and so on), with their dates
-    import re as _re
-    _old = os.path.join(out, "sitemap.xml")
-    if os.path.exists(_old):
-        for _loc, _mod in _re.findall(r"<loc>" + _re.escape(SITE) + r"(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", open(_old).read()):
-            if _loc not in urls:
-                urls.append(_loc); LASTMOD.setdefault(_loc, _mod)
+    urls += ["/find-help/", "/therapists/ontario/"] + [f"/therapists/ontario/{b.city_slug(c)}/" for c in b.CITIES]
+    for u in urls:
+        if not u.startswith("/blog/") and u not in ("/privacy/", "/terms/", "/contact/"):
+            LASTMOD[u] = "2027-01-01"
+    LASTMOD["/blog/"] = "2027-01-01"
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, DATE)}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(out, "sitemap.xml"), "w").write(xml)

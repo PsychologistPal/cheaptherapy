@@ -1,0 +1,41 @@
+{
+ "how-it-works": {
+  "title": "How Cheap Therapy works",
+  "desc": "How to find a registered Ontario therapist by the fee you can pay, in three steps.",
+  "seconds": 24,
+  "lines": [
+   "Looking for a therapist often starts with a guess: the cost.",
+   "Here, you start with the price. Pick the most you can pay for one session.",
+   "Add what you’d like help with, and your city. Or go online, anywhere in Ontario.",
+   "Every profile shows the fee, so you know it before you reach out.",
+   "Then contact the therapist directly. No account, and no fee to us.",
+   "Can’t pay right now? Get a free help plan at cheaptherapy.ca."
+  ]
+ },
+ "sliding-scale": {
+  "title": "Sliding scale therapy, explained",
+  "desc": "What a sliding scale is, who can ask for one, and what to say to a therapist.",
+  "seconds": 24,
+  "lines": [
+   "What is a sliding scale? One therapist, with more than one fee.",
+   "The fee can slide. In this example it goes from $140 to $95 to $60. Each therapist sets their own range.",
+   "What you pay can change, depending on your income or situation. The session stays the same.",
+   "It’s okay to ask. You can say: “Do you have any reduced-fee spots open?”",
+   "If the spots are full, ask about a waitlist, or look at supervised therapists, who often charge less.",
+   "See the fee range on every profile at cheaptherapy.ca."
+  ]
+ },
+ "for-therapists": {
+  "title": "Cheap Therapy for Ontario therapists",
+  "desc": "How a listing on Cheap Therapy works for registered therapists in Ontario, and what it costs.",
+  "seconds": 24,
+  "lines": [
+   "You have an open hour. Someone is looking for it.",
+   "Clients search by price, so they know your fee before they write to you.",
+   "100% of your fee stays yours. You set it, and we take no commission.",
+   "Three steps: create your profile, we check your registration on your college’s public register, and clients contact you by your own email, phone or booking link.",
+   "The first 50 therapists get 6 months free, no card needed. After that, it’s $39 a month.",
+   "List your practice at cheaptherapy.ca."
+  ]
+ }
+}

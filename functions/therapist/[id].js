@@ -18,6 +18,7 @@ export async function onRequestGet(context) {
   return new HTMLRewriter()
     .on('title', { element(el) { el.setInnerContent(title); } })
     .on('meta[name="description"]', set('content', desc))
+    .on('meta[name="robots"]', set('content', 'index,follow'))
     .on('meta[property="og:title"]', set('content', title))
     .on('meta[property="og:description"]', set('content', desc))
     .on('meta[property="og:url"]', set('content', url))
