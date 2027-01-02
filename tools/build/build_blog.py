@@ -9,7 +9,7 @@ DATE = "2026-12-05"
 DATE_H = "December 5, 2026"
 SITE = "https://cheaptherapy.ca"
 
-CTA = """<div class="card" style="margin:34px 0;padding:28px;background:#DCEBE3;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+CTA = """<div class="card" style="margin:34px 0;padding:28px;background:#DFECFC;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div style="max-width:520px"><h2 style="font-size:24px;margin-bottom:6px">Find affordable therapy in Ontario</h2><p class="muted" style="margin:0">Search registered therapists by concern and the most you can pay. Fees are on every profile, and it's free to use.</p></div>
 <a class="btn" href="/therapists/">Find a therapist</a></div>"""
 CTA_T = """<div class="card" style="margin:34px 0;padding:28px;background:#FFE9A8;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">

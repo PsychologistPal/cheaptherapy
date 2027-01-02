@@ -26,7 +26,7 @@ def concern_link(c):
 
 
 def help988(hidden=True):
-    return f'<div class="help988" id="help988"{" hidden" if hidden else ""} role="status"><h2>You can talk to someone right now</h2><p>Call or text 9-8-8, day or night. It’s free, and a trained person answers. If you’re in danger, call 911. A therapist’s inbox can’t respond to emergencies.</p><div class="chips"><a class="btn sun" href="tel:988">Call 9-8-8</a><a class="btn ghost" style="color:#fff!important;box-shadow:inset 0 0 0 2px #7FA596" href="sms:988">Text 9-8-8</a></div></div>'
+    return f'<div class="help988" id="help988"{" hidden" if hidden else ""} role="status"><h2>You can talk to someone right now</h2><p>Call or text 9-8-8, day or night. It’s free, and a trained person answers. If you’re in danger, call 911. A therapist’s inbox can’t respond to emergencies.</p><div class="chips"><a class="btn sun" href="tel:988">Call 9-8-8</a><a class="btn ghost" style="color:#fff!important;box-shadow:inset 0 0 0 2px #7FA6DC" href="sms:988">Text 9-8-8</a></div></div>'
 
 
 HOME_FAQ = [
@@ -57,7 +57,7 @@ def home(b):
 <img src="/assets/img/hero.svg" width="660" height="500" alt="Two price-tag characters talking in armchairs, with a cat asleep on the rug" fetchpriority="high"></div>
 <form id="finder" style="margin-top:22px" action="/therapists/" method="get">
 <fieldset class="line"><legend>What can you pay for one session?</legend>
-<svg class="string" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 62 100 2" fill="none" stroke="#12352F" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>{tags}</fieldset>
+<svg class="string" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 62 100 2" fill="none" stroke="#0F2A52" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>{tags}</fieldset>
 <div id="free" class="card" hidden style="display:none"><h2 style="font-size:27px;margin-bottom:6px">Free help exists in Ontario</h2><p class="muted" style="margin:0 0 16px">Answer five questions and get a short plan: who to call, where to sign up, and what to say. Nothing is saved.</p><a class="btn" href="/find-help/">Get my free help plan</a></div>
 <div class="finder" id="find"><label class="field">What would you like help with?<select name="issue">{opts}</select></label>
 <label class="field">City<input type="text" name="city" placeholder="Toronto, or blank for online" autocomplete="address-level2"></label>
@@ -88,7 +88,7 @@ def home(b):
 <div class="stack" style="gap:12px"><a class="card tile" href="/blog/how-to-find-affordable-therapy-in-ontario/">How to find affordable therapy in Ontario</a><a class="card tile" href="/blog/is-therapy-covered-by-ohip/">Is therapy covered by OHIP?</a><a class="card tile" href="/blog/free-and-low-cost-therapy-in-toronto/">Free and low-cost therapy in Toronto</a></div></div>
 <div>{t.faq(HOME_FAQ)}</div></div></section>
 
-<section style="background:#C3ADF7"><div class="wrap split" style="padding-top:72px;padding-bottom:72px"><div class="stack"><h2 style="font-size:44px">Therapists: fill your open hours</h2>
+<section style="background:#9CCBF7"><div class="wrap split" style="padding-top:72px;padding-bottom:72px"><div class="stack"><h2 style="font-size:44px">Therapists: fill your open hours</h2>
 <p style="margin:0;font-size:19px">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p>
 <p style="margin:0;font-size:19px">The first 50 therapists get 6 months free, no card needed. After that it’s $39 a month.</p><a class="btn" style="align-self:flex-start;background:var(--pine)" href="/for-therapists/">List your practice</a></div>
 <img class="scene" src="/assets/img/together.svg" width="310" height="280" alt="" loading="lazy"></div></section>"""

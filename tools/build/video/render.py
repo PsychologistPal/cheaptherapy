@@ -5,7 +5,7 @@ here = os.path.dirname(os.path.abspath(__file__)); key = sys.argv[1]; FPS, DUR =
 out = os.path.join(here, "..", "..", "..", "assets", "video"); os.makedirs(out, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg = b.new_page(viewport={"width": 1920, "height": 1080})
-    pg.goto("file://" + os.path.join(here, "film.html")); pg.evaluate("async()=>{await document.fonts.load('700 40px B');await document.fonts.load('500 40px F');for(const s of ['chairs']){const i=new Image();i.src='../img/'+s+'.svg';await i.decode()}}")
+    pg.goto("file://" + os.path.join(here, "film.html")); pg.evaluate("async()=>{await document.fonts.load('700 40px B');await document.fonts.load('500 40px F');for(const s of ['scene']){const i=new Image();i.src=s+'.svg';await i.decode()}}")
     def shot(t, **k):
         pg.evaluate("([k,t])=>{draw(k,t);return Promise.all([...document.images].map(i=>i.decode()))}", [key, t]); return pg.screenshot(type="jpeg", quality=92, **k)
     if "--stills" in sys.argv:

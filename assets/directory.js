@@ -33,7 +33,7 @@ var CT = (function () {
     if (t.photo) return '<img class="avatar" style="width:' + s + 'px;height:' + s + 'px" src="' + esc(t.photo) + '" alt="">';
     var ini = t.sample ? '' : esc((t.name || '').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2));
     return '<div class="avatar" style="width:' + s + 'px;height:' + s + 'px;font:600 ' + Math.round(s / 3) + 'px var(--display)" aria-hidden="true">' +
-      (ini || '<svg width="40%" height="40%" viewBox="0 0 24 24" fill="none" stroke="#1E6B57" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>') + '</div>';
+      (ini || '<svg width="40%" height="40%" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>') + '</div>';
   }
 
 
@@ -43,13 +43,13 @@ var CT = (function () {
       (t.phone ? '<a class="btn ghost" style="min-height:40px;padding:8px 14px" href="tel:' + esc(String(t.phone).replace(/[^0-9+]/g, '')) + '">Call</a>' : '');
     return '<article class="card tcard" style="animation-delay:' + Math.min(i || 0, 10) * 60 + 'ms">' + avatar(t) +
       '<div style="flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:7px">' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="font-size:23px"><a href="' + url + '" style="color:#12352F;text-decoration:none">' + esc(t.name) + '</a></h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="font-size:23px"><a href="' + url + '" style="color:#0F2A52;text-decoration:none">' + esc(t.name) + '</a></h2>' +
       (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Verified</span>') + '</div>' +
       '<p class="tiny" style="margin:0">' + esc(t.designation) + (t.yearsInPractice ? ' · ' + esc(t.yearsInPractice) + (t.yearsInPractice == 1 ? ' yr' : ' yrs') + ' in practice' : '') + ' · ' + where(t) + '</p>' +
       '<p class="muted" style="margin:0">' + esc(t.summary || '') + '</p>' +
       '<div class="chips" style="gap:6px">' + arr(t.issues).slice(0, 4).map(function (x) { return '<span class="badge grey">' + esc(x) + '</span>'; }).join('') + '</div></div>' +
       '<div class="fee"><p class="pricetag">' + fee(t) + '</p><p class="tiny" style="margin:0">per ' + esc(t.sessionLength || 50) + '-min session · no HST</p>' +
-      (t.lowCostSpots > 0 ? '<p style="margin:0;font-weight:600;color:#1E6B57;font-size:14px">' + esc(t.lowCostSpots) + ' low-cost spot' + (t.lowCostSpots > 1 ? 's' : '') + ' open</p>' : '<p class="tiny" style="margin:0">Reduced-fee spots full</p>') +
+      (t.lowCostSpots > 0 ? '<p style="margin:0;font-weight:600;color:#1F5FD6;font-size:14px">' + esc(t.lowCostSpots) + ' low-cost spot' + (t.lowCostSpots > 1 ? 's' : '') + ' open</p>' : '<p class="tiny" style="margin:0">Reduced-fee spots full</p>') +
       '<a class="btn" href="' + url + '">View profile</a>' + (quick ? '<div style="display:flex;gap:8px">' + quick + '</div>' : '') + '</div></article>';
   }
 
@@ -174,7 +174,7 @@ var CT = (function () {
         '<div class="chips" style="gap:8px">' + (t.sample ? '<span class="badge sand">Sample profile</span>' : '<span class="badge">Registration verified</span>') +
         (t.lowCostSpots > 0 ? '<span class="badge">' + esc(t.lowCostSpots) + ' low-cost spots open</span>' : '') +
         (t.freeConsult ? '<span class="badge grey">Free 15-min consultation</span>' : '') + (online(t) ? '<span class="badge grey">Offers online sessions</span>' : '') + '</div>' +
-        (t.summary ? '<p style="margin:4px 0 0;font:500 20px/1.45 var(--display);color:#12352F">' + esc(t.summary) + '</p>' : '') + '</div></section>' +
+        (t.summary ? '<p style="margin:4px 0 0;font:500 20px/1.45 var(--display);color:#0F2A52">' + esc(t.summary) + '</p>' : '') + '</div></section>' +
         sec('About ' + first, '<div class="prose">' + esc(t.bio || '').split('\n').filter(Boolean).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>') +
         sec('Specialties and expertise', (specs.length ? '<p class="tiny" style="margin:0 0 8px">Top specialties</p><div class="chips" style="margin-bottom:16px">' + specs.map(function (x) { return '<span class="badge" style="font-size:15px;padding:8px 14px">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
           (other.length ? '<p class="tiny" style="margin:0 0 6px">Also works with</p>' + list(other) : '')) +
