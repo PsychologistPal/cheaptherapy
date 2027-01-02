@@ -7,7 +7,7 @@ b.OUT = OUT
 def q(name, title, items, hint=''):
     r = ''.join(f'<label class="hp-o"><input type="radio" name="{name}" value="{v}"><span>{t}</span></label>' for v, t in items)
     return f'<fieldset class="hp-q card" data-q="{name}"><legend>{title}</legend>{f"<p class=muted>{hint}</p>" if hint else ""}<div class="hp-os">{r}</div></fieldset>'
-body = f'''<section class="hero"><div class="wrap" style="max-width:868px;padding-top:56px;padding-bottom:48px;display:flex;flex-direction:column;gap:18px">
+body = f'''<section class="hero art" style="--hb:#E2D8FB;--art:url(/assets/img/hard.svg)"><div class="wrap" style="max-width:868px;padding-top:56px;padding-bottom:48px;display:flex;flex-direction:column;gap:18px">
 <h1 style="font-size:54px">Can’t afford therapy?<br>Start here.</h1>
 <p class="muted" style="font-size:19px;margin:0;max-width:660px">Ontario has free and low-cost help, but it’s hard to find. Answer five quick questions. You’ll get a short plan, with the right phone numbers and a message that’s ready to send.</p>
 <div class="trust" style="justify-content:flex-start"><span>About two minutes</span><span>Free</span><span>Nothing is saved or sent</span></div></div></section>

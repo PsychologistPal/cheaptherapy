@@ -45,7 +45,7 @@ def sel(name, label, items, first="Any"):
 
 
 def search():
-    body = f"""<section class="hero" style="padding:0"><div class="wrap" style="padding-top:44px;padding-bottom:40px">
+    body = f"""<section class="hero" style="padding:0;--hb:#FFCF4A"><div class="wrap" style="padding-top:44px;padding-bottom:40px">
 <h1 id="count" style="font-size:48px">Find a therapist</h1><p class="muted" style="margin:8px 0 0">Registered Ontario therapists with low-cost and sliding-scale spots. Results are never ordered by payment.</p></div></section>
 <div class="wrap"><div class="layout">
 <aside class="filters card" aria-label="Filters"><form id="filters" style="display:flex;flex-direction:column;gap:16px">
@@ -72,13 +72,13 @@ def search():
 {pages.help988()}<div id="list" style="display:flex;flex-direction:column;gap:16px"></div></div></div></div>"""
     b.page("therapists", "Find an affordable therapist in Ontario | Cheap Therapy",
            "Search registered Ontario therapists by budget, concern, approach, language, age, city and online or in person.", body,
-           scripts='<script src="/assets/directory.js?v=4"></script><script>CT.search();</script>')
+           scripts='<script src="/assets/directory.js?v=5"></script><script>CT.search();</script>')
 
 
 def profile():
     body = '<section class="hero" style="padding:0"><div class="wrap" style="padding-top:22px;padding-bottom:22px"><a href="/therapists/">Back to all therapists</a></div></section><div class="wrap" style="padding-top:28px;padding-bottom:64px" id="profile"><p class="muted">Loading…</p></div>'
     b.page("therapist", "Therapist profile | Cheap Therapy", "A registered Ontario therapist offering reduced-fee sessions.", body,
-           scripts='<script src="/assets/directory.js?v=4"></script><script>CT.profile();</script>')
+           scripts='<script src="/assets/directory.js?v=5"></script><script>CT.profile();</script>')
 
 
 def for_therapists():

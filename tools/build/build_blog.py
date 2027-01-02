@@ -157,7 +157,7 @@ def article(p):
     same = [o for o in POSTS if o["slug"] != p["slug"] and bool(o.get("therapists")) == bool(p.get("therapists"))]
     others = (same + [o for o in POSTS if o["slug"] != p["slug"] and o not in same])[:3]
     rel = "".join(f'<a class="card tile" href="/blog/{o["slug"]}/">{html.escape(o["title"])}</a>' for o in others)
-    body = f"""<section class="hero"><div class="wrap" style="max-width:860px;padding-top:44px;padding-bottom:52px">
+    body = f"""<section class="hero" style="--hb:{["#CFE8F7", "#FFD9CC", "#E2D8FB", "#CDECDD", "#FFE9A8", "#FBD5E3"][POSTS.index(p) % 6]}"><div class="wrap" style="max-width:860px;padding-top:44px;padding-bottom:52px">
 {theme.crumbs([("Home", "/"), ("Guides", "/blog/"), (p["title"], f"/blog/{p['slug']}/")])}
 <h1 style="font-size:50px;margin-top:18px">{html.escape(p['title'])}</h1>
 <p class="muted" style="margin:14px 0 0;font-size:18px">{html.escape(p['desc'])}</p>
@@ -172,7 +172,7 @@ def article(p):
 def index():
     def cards(ps):
         return '<div class="grid">' + "".join(f"""<a class="card tile" href="/blog/{p['slug']}/" style="display:flex;flex-direction:column;gap:10px"><h3 style="font-size:22px">{html.escape(p['title'])}</h3><span class="muted" style="font:400 17px/1.5 var(--body)">{html.escape(p['desc'])}</span></a>""" for p in ps) + "</div>"
-    body = f"""<section class="hero"><div class="wrap" style="padding-top:60px;padding-bottom:56px"><h1 style="font-size:54px">Plain guides to paying for therapy in Ontario</h1>
+    body = f"""<section class="hero art" style="--hb:#FFD9CC;--art:url(/assets/img/life.svg)"><div class="wrap" style="padding-top:84px;padding-bottom:84px"><h1 style="font-size:54px">Plain guides to paying for therapy in Ontario</h1>
 <p style="font-size:20px;max-width:640px;margin:16px 0 0">What it costs, what’s free, and what to ask before you book.</p></div></section>
 <section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:20px">Finding and paying for therapy</h2>{cards([p for p in POSTS if not p.get("therapists")])}</div></section>
 <section class="band white"><div class="wrap"><h2 style="font-size:34px;margin-bottom:20px">For therapists</h2>{cards([p for p in POSTS if p.get("therapists")])}</div></section>"""

@@ -2,9 +2,11 @@
 import json, os, shutil
 import theme as t
 from lists import CONCERNS
+from art import TINT
 e = t.e
-DIR_JS = '<script src="/assets/directory.js?v=4"></script>'
+DIR_JS = '<script src="/assets/directory.js?v=5"></script>'
 
+ART = ["worry", "together", "hard", "mind", "life", "body"]
 GROUPS = [
     ("Mood and worry", ["Anxiety", "Depression", "Panic attacks", "Stress", "Burnout", "Social anxiety", "Health anxiety", "Phobias", "Loneliness", "Sleep and insomnia"]),
     ("Relationships and family", ["Relationship issues", "Divorce and separation", "Infidelity", "Family conflict", "Parenting", "Codependency", "Sex and intimacy", "Infertility", "Perinatal and postpartum"]),
@@ -39,20 +41,21 @@ HOME_FAQ = [
 
 def home(b):
     tags = ""
-    for v, big, small, y in [("free", "$0", "free help", 9), ("40", "$40", "or less", 22), ("60", "$60", "or less", 29), ("80", "$80", "or less", 29), ("100", "$100", "or less", 22), ("0", "Any", "fee", 9)]:
-        tags += f'<label class="ptag" style="--y:{y}"><input type="radio" name="max" value="{v}"{" checked" if v == "60" else ""}><span>{big}<small>{small}</small></span></label>'
+    for i, (v, big, small, y) in enumerate([("free", "$0", "free help", 9), ("40", "$40", "or less", 22), ("60", "$60", "or less", 29), ("80", "$80", "or less", 29), ("100", "$100", "or less", 22), ("0", "Any", "fee", 9)]):
+        tags += f'<label class="ptag" style="--y:{y};--i:{i}"><input type="radio" name="max" value="{v}"{" checked" if v == "60" else ""}><span>{big}<small>{small}</small></span></label>'
     opts = '<option value="">Anything, or not sure</option>' + "".join(f"<option>{e(c)}</option>" for c in CONCERNS)
-    cols = "".join(f'<div><h3>{e(n)}</h3><ul>' + "".join(f'<li><a href="{concern_link(c)}">{e(c)}</a></li>' for c in g) + "</ul></div>" for n, g in GROUPS)
+    cols = "".join(f'<div class="world" style="background:{TINT[ART[i]]}"><img src="/assets/img/{ART[i]}.svg" width="310" height="280" alt="" loading="lazy"><h3>{e(n)}</h3><ul>' + "".join(f'<li><a href="{concern_link(c)}">{e(c)}</a></li>' for c in g) + "</ul></div>" for i, (n, g) in enumerate(GROUPS))
     cities = "".join(f'<a class="chip" href="/therapists/ontario/{b.city_slug(c)}/">{c}</a>' for c in b.CITIES) + '<a class="chip" href="/affordable-online-therapy/">Online, anywhere in Ontario</a>'
     org = t.ld({"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": t.SITE + "/#org", "name": "Cheap Therapy", "url": t.SITE + "/", "logo": t.SITE + "/assets/icon-512.png", "email": "hello@cheaptherapy.ca", "areaServed": {"@type": "AdministrativeArea", "name": "Ontario"},
          "description": "A directory of registered therapists in Ontario who offer low-cost and sliding-scale sessions, with the fee on every profile."},
         {"@type": "WebSite", "@id": t.SITE + "/#site", "name": "Cheap Therapy", "alternateName": "CheapTherapy.ca", "url": t.SITE + "/", "inLanguage": "en-CA", "publisher": {"@id": t.SITE + "/#org"}}]})
     body = f"""{org}
-<section class="hero"><div class="wrap" style="padding-top:52px;padding-bottom:64px">
-<h1 style="font-size:60px;max-width:1040px">Affordable therapy in Ontario that starts with what you can pay</h1>
-<p style="font-size:20px;max-width:660px;margin:16px 0 32px">Pick a price. See registered therapists with low-cost and sliding-scale spots, and the fee on every profile. Then contact them directly.</p>
-<form id="finder" action="/therapists/" method="get">
+<section class="hero" style="--hb:var(--tag)"><div class="wrap" style="padding-top:34px;padding-bottom:56px"><div class="top"><div>
+<h1 style="font-size:58px">Affordable therapy in Ontario that starts with what you can pay</h1>
+<p style="font-size:20px;max-width:660px;margin:20px 0 0">Pick a price. See registered therapists with low-cost and sliding-scale spots, and the fee on every profile. Then contact them directly.</p></div>
+<img src="/assets/img/hero.svg" width="660" height="500" alt="Two price-tag characters talking in armchairs, with a cat asleep on the rug" fetchpriority="high"></div>
+<form id="finder" style="margin-top:22px" action="/therapists/" method="get">
 <fieldset class="line"><legend>What can you pay for one session?</legend>
 <svg class="string" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 62 100 2" fill="none" stroke="#12352F" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>{tags}</fieldset>
 <div id="free" class="card" hidden style="display:none"><h2 style="font-size:27px;margin-bottom:6px">Free help exists in Ontario</h2><p class="muted" style="margin:0 0 16px">Answer five questions and get a short plan: who to call, where to sign up, and what to say. Nothing is saved.</p><a class="btn" href="/find-help/">Get my free help plan</a></div>
@@ -70,25 +73,25 @@ def home(b):
 {t.video("how-it-works")}</div></section>
 
 <section class="band"><div class="wrap"><h2 style="font-size:44px;margin-bottom:12px">What’s on your mind?</h2>
-<p class="muted" style="margin:0 0 36px;max-width:620px">Choose what fits best. It doesn’t have to be exact, and you can change it later.</p><div class="cols">{cols}</div></div></section>
+<p class="muted" style="margin:0 0 36px;max-width:620px">Choose what fits best. It doesn’t have to be exact, and you can change it later.</p><div class="worlds">{cols}</div></div></section>
 
-<section class="band white" id="fees"><div class="wrap"><div class="split flip" style="margin-bottom:56px">{t.video("sliding-scale")}
+<section class="band pine" id="fees"><div class="wrap"><div class="split flip" style="margin-bottom:56px">{t.video("sliding-scale")}
 <div class="stack"><h2 style="font-size:44px">How therapy gets cheaper</h2><p class="muted" style="margin:0;font-size:19px">The same kind of session can cost very different amounts. Four things make the difference, and you’re allowed to ask about all of them.</p><p style="margin:0"><a href="/blog/how-much-does-therapy-cost-in-ontario/">See what therapy costs in Ontario</a></p></div></div>
 <ul class="ways"><li><h3>Sliding scale</h3><p>Some therapists keep reduced-fee spots based on income. Profiles here show the range. <a href="/blog/sliding-scale-therapy-explained/">How sliding scale works</a></p></li>
 <li><h3>Supervised therapists</h3><p>Newer therapists who work under a clinical supervisor often charge less. Profiles say who is supervised.</p></li>
 <li><h3>No HST, no booking fee</h3><p>Psychotherapy from regulated professionals in Ontario is HST-exempt, and we never charge clients.</p></li>
 <li><h3>Your benefits</h3><p>Many workplace and school plans cover part of psychotherapy, and some therapists bill your insurer directly.</p></li></ul></div></section>
 
-<section class="band"><div class="wrap"><h2 style="font-size:36px;margin-bottom:20px">Therapists near you, or online</h2><div class="chips">{cities}</div></div></section>
+<section class="sky"><div class="wrap" style="padding-top:72px"><h2 style="font-size:44px;margin-bottom:22px">Therapists near you, or online</h2><div class="chips">{cities}</div></div><img class="view" src="/assets/img/skyline.svg" width="1440" height="440" alt="" loading="lazy"></section>
 
 <section class="band white"><div class="wrap split"><div><h2 style="font-size:40px;margin-bottom:16px">Good questions</h2><p class="muted" style="margin:0 0 20px">More in our guides:</p>
 <div class="stack" style="gap:12px"><a class="card tile" href="/blog/how-to-find-affordable-therapy-in-ontario/">How to find affordable therapy in Ontario</a><a class="card tile" href="/blog/is-therapy-covered-by-ohip/">Is therapy covered by OHIP?</a><a class="card tile" href="/blog/free-and-low-cost-therapy-in-toronto/">Free and low-cost therapy in Toronto</a></div></div>
 <div>{t.faq(HOME_FAQ)}</div></div></section>
 
-<section class="yellow"><div class="wrap split" style="padding-top:72px;padding-bottom:72px"><div class="stack"><h2 style="font-size:44px">Therapists: fill your open hours</h2>
+<section style="background:#C3ADF7"><div class="wrap split" style="padding-top:72px;padding-bottom:72px"><div class="stack"><h2 style="font-size:44px">Therapists: fill your open hours</h2>
 <p style="margin:0;font-size:19px">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p>
 <p style="margin:0;font-size:19px">The first 50 therapists get 6 months free, no card needed. After that it’s $39 a month.</p><a class="btn" style="align-self:flex-start;background:var(--pine)" href="/for-therapists/">List your practice</a></div>
-<img class="illus" src="/assets/img/chairs.svg" width="560" height="420" alt="" loading="lazy"></div></section>"""
+<img class="scene" src="/assets/img/together.svg" width="310" height="280" alt="" loading="lazy"></div></section>"""
     js = """<script>(function(){var f=document.getElementById('finder'),a=document.getElementById('free'),b=document.getElementById('find'),h=document.getElementById('help988');
 function up(){var z=f.max.value==='free';a.hidden=!z;a.style.display=z?'':'none';b.style.display=z?'none':'';h.hidden=['Suicidal thoughts','Self-harm'].indexOf(f.issue.value)<0}
 f.addEventListener('change',up);f.addEventListener('submit',function(x){if(f.max.value==='free'){x.preventDefault();location.href='/find-help/'}});up()})();</script>"""
@@ -114,7 +117,9 @@ COPY = {
 "affordable-online-therapy": ("Online sessions happen by video or phone. They open up every therapist who can work with clients in Ontario, which helps if you live outside a big city or can’t travel.", "You need a private place, a steady connection and headphones. If home isn’t private, some people take sessions in a parked car or a booked library room.", "Which platform do you use, and what happens if the connection drops?"),
 "therapy-without-insurance": ("Without a benefits plan you pay the therapist directly, so the fee decides a lot. Sliding-scale spots, supervised therapists and group therapy are the three most common ways to bring it down.", "Free options exist too: walk-in counselling, Ontario’s structured psychotherapy program for adults with depression or anxiety, and student services. Seeing a therapist every second week can also halve the monthly cost, if it suits your situation.", "Do you have a reduced-fee spot, and could we meet every two weeks?"),
 }
-ONLINE = {"affordable-online-therapy", "cbt-therapy", "therapy-without-insurance"}
+SCENE = {"anxiety-therapy": "worry", "depression-therapy": "hard", "stress-burnout-therapy": "worry", "trauma-therapy": "hard", "grief-counselling": "hard", "adhd-therapy": "mind", "ocd-therapy": "mind",
+         "couples-therapy": "together", "family-therapy": "together", "child-teen-therapy": "life", "individual-therapy": "body", "cbt-therapy": "mind", "dbt-therapy": "body", "emdr-therapy": "hard",
+         "affordable-online-therapy": "online", "therapy-without-insurance": "life"}
 
 
 def related(b, slug, n=6):
@@ -126,18 +131,19 @@ def related(b, slug, n=6):
 def topic(b, tp, opts, more):
     slug, title, what = tp[0], tp[1], tp[3]
     looks, approach, ask = COPY[slug]
+    art = SCENE[slug]
     trail = t.crumbs([("Home", "/"), ("Find a therapist", "/therapists/"), (title.replace(" in Ontario", ""), f"/{slug}/")])
     cities = "".join(f'<a class="chip" href="/therapists/ontario/{b.city_slug(c)}/">{c}</a>' for c in b.CITIES)
-    body = f"""<section class="hero"><div class="wrap split flip" style="padding-top:44px;padding-bottom:56px">
+    body = f"""<section class="hero" style="--hb:{TINT.get(art, '#CDECDD')}"><div class="wrap split flip" style="padding-top:36px;padding-bottom:40px">
 <div class="stack">{trail}<h1 style="font-size:54px">{e(title)}</h1><p style="font-size:20px;margin:0;max-width:600px">{looks}</p>
 <div class="chips"><a class="btn" href="{more}">See therapists and fees</a><a class="btn ghost" href="/find-help/">I need free help</a></div></div>
-<img class="illus" src="/assets/img/{'online' if slug in ONLINE else 'chairs'}.svg" width="560" height="420" alt=""></div></section>
+<img class="scene" src="/assets/img/{art}.svg" width="310" height="280" alt=""></div></section>
 <section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:18px">Therapists for {e(what.split(',')[0] if len(what) > 60 else what)}</h2><div id="matches" class="stack" style="min-height:300px"><p class="muted">Loading profiles…</p></div></div></section>
 <section class="band white"><div class="wrap split" style="align-items:start"><div class="prose">
 <h2 style="font-size:32px;margin-bottom:10px">What kind of therapy helps?</h2><p>{approach}</p>
 <h2 style="font-size:32px;margin-bottom:10px">Paying less for it</h2><p>Ask about sliding-scale spots, look at supervised therapists, and check whether a workplace or school plan covers the therapist’s designation. Every profile here shows the fee range and whether low-cost spots are open. <a href="/blog/sliding-scale-therapy-explained/">How sliding scale works</a>.</p>
 <p class="tiny">General information, not medical advice. In crisis, call or text 9-8-8, or call 911 in an emergency.</p></div>
-<div class="card" style="background:var(--sage);border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:14px">Ask in the first call</h2><ul class="prose" style="margin:0;padding-left:20px"><li><strong>{ask}</strong></li><li>What is your fee, and is a reduced-fee spot open?</li><li>Are you fully registered, or supervised? By whom?</li><li>Which title will be on my receipt for insurance?</li></ul><p style="margin:16px 0 0"><a href="/blog/questions-to-ask-in-a-free-therapy-consultation/">More questions for a free consultation</a></p></div></div></section>
+<div class="card" style="background:{TINT.get(art, '#CDECDD')};border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:14px">Ask in the first call</h2><ul class="prose" style="margin:0;padding-left:20px"><li><strong>{ask}</strong></li><li>What is your fee, and is a reduced-fee spot open?</li><li>Are you fully registered, or supervised? By whom?</li><li>Which title will be on my receipt for insurance?</li></ul><p style="margin:16px 0 0"><a href="/blog/questions-to-ask-in-a-free-therapy-consultation/">More questions for a free consultation</a></p></div></div></section>
 <section class="band"><div class="wrap stack"><h2 style="font-size:28px">By city</h2><div class="chips">{cities}</div><h2 style="font-size:28px;margin-top:20px">Related</h2><div class="chips">{related(b, slug)}</div></div></section>"""
     t.shell(b, slug, f"{title} | Cheap Therapy", f"Registered Ontario therapists for {what}, with low-cost and sliding-scale fees on every profile. What helps, what to ask, and how to pay less.", body, scripts=f"{DIR_JS}<script>CT.embed({json.dumps(opts)});</script>")
 
@@ -169,16 +175,16 @@ def city(b, c):
     rest = near + [x for x in b.CITIES if x != c and x not in near]
     others = "".join(f'<a class="chip" href="/therapists/ontario/{b.city_slug(x)}/">{x}</a>' for x in rest)
     guide = '<p>Read our full guide: <a href="/blog/free-and-low-cost-therapy-in-toronto/">free and low-cost therapy in Toronto</a>.</p>' if c == "Toronto" else ""
-    body = f"""<section class="hero"><div class="wrap split flip" style="padding-top:44px;padding-bottom:56px"><div class="stack">{trail}
-<h1 style="font-size:54px">Affordable therapists in {c}, Ontario</h1><p style="font-size:20px;margin:0;max-width:600px">{e(note)}</p>
+    body = f"""<section class="hero sky" style="--hb:#CFE8F7"><div class="wrap" style="padding-top:40px;padding-bottom:10px"><div class="stack">{trail}
+<h1 style="font-size:58px">Affordable therapists in {c}, Ontario</h1><p style="font-size:20px;margin:0;max-width:600px">{e(note)}</p>
 <div class="chips"><a class="btn" href="/therapists/?city={c}">Search {c} by price</a><a class="btn ghost" href="/therapists/?online=1">Online across Ontario</a></div></div>
-<img class="illus" src="/assets/img/city.svg" width="560" height="420" alt=""></div></section>
+</div><img class="view" src="/assets/img/skyline.svg" width="1440" height="440" alt=""></section>
 <section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:18px">Therapists in {c} and online</h2><div id="matches" class="stack" style="min-height:300px"><p class="muted">Loading profiles…</p></div></div></section>
 <section class="band white"><div class="wrap split" style="align-items:start"><div class="prose"><h2 style="font-size:34px;margin-bottom:10px">Free options to try first in {c}</h2>
 {f'<p>{WALK[c]}</p>' if c in WALK else ''}<p>Adults with depression or anxiety can sign up for free CBT through the Ontario Structured Psychotherapy program. For {c}, start with <a href="{o[1]}" rel="noopener">{o[0]}</a>.</p>
 <p>For anything else, <a href="https://www.connexontario.ca/" rel="noopener">ConnexOntario</a> knows the free services in your area and how long the wait is. Call 1-866-531-2600, day or night. Anyone up to 17, and their parents, can use <a href="https://onestoptalk.ca/" rel="noopener">One Stop Talk</a> for a free session by phone or video.</p>{guide}
 <p class="tiny">Checked December 2026. Programs change, so confirm on their own page.</p></div>
-<div class="card" style="background:var(--sage);border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:10px">Not sure where to begin?</h2><p style="margin:0 0 18px">Answer five questions and get a short plan for your age, area and budget, with a message you can send to therapists.</p><a class="btn" href="/find-help/">Get my free help plan</a></div></div></section>
+<div class="card" style="background:#FFE9A8;border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:10px">Not sure where to begin?</h2><p style="margin:0 0 18px">Answer five questions and get a short plan for your age, area and budget, with a message you can send to therapists.</p><a class="btn" href="/find-help/">Get my free help plan</a></div></div></section>
 <section class="band"><div class="wrap stack"><h2 style="font-size:28px">By concern</h2><div class="chips">{topics}</div><h2 style="font-size:28px;margin-top:20px">Other cities</h2><div class="chips">{others}</div></div></section>"""
     opts = dict(target="matches", city=c, more=f"/therapists/?city={c}", limit=6)
     t.shell(b, f"therapists/ontario/{slug}", f"Affordable therapists in {c}, ON | Cheap Therapy", f"Low-cost and sliding-scale therapists in {c}, Ontario, with fees shown upfront, plus free local options to try first.", body, scripts=f"{DIR_JS}<script>CT.embed({json.dumps(opts)});</script>")
@@ -187,14 +193,14 @@ def city(b, c):
 def ontario(b):
     cards = "".join(f'<a class="card tile" href="/therapists/ontario/{b.city_slug(c)}/">{c}</a>' for c in b.CITIES)
     trail = t.crumbs([("Home", "/"), ("Ontario", "/therapists/ontario/")])
-    body = f"""<section class="hero"><div class="wrap split flip" style="padding-top:44px;padding-bottom:56px"><div class="stack">{trail}<h1 style="font-size:54px">Affordable therapists across Ontario</h1><p style="font-size:20px;margin:0">Choose a city, or see therapists who offer online sessions anywhere in the province.</p><div class="chips"><a class="btn" href="/affordable-online-therapy/">Online, anywhere in Ontario</a></div></div><img class="illus" src="/assets/img/city.svg" width="560" height="420" alt=""></div></section>
+    body = f"""<section class="hero sky" style="--hb:#CFE8F7"><div class="wrap" style="padding-top:40px;padding-bottom:10px"><div class="stack">{trail}<h1 style="font-size:58px">Affordable therapists across Ontario</h1><p style="font-size:20px;margin:0">Choose a city, or see therapists who offer online sessions anywhere in the province.</p><div class="chips"><a class="btn" href="/affordable-online-therapy/">Online, anywhere in Ontario</a></div></div></div><img class="view" src="/assets/img/skyline.svg" width="1440" height="440" alt=""></section>
 <section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:18px">Choose your city</h2><div class="grid">{cards}</div></div></section>"""
     t.shell(b, "therapists/ontario", "Affordable therapists in Ontario by city | Cheap Therapy", "Browse affordable, registered therapists by Ontario city, or find online therapy anywhere in Ontario.", body)
 
 
 def about(b):
     trail = t.crumbs([("Home", "/"), ("About", "/about/")])
-    body = f"""<section class="hero"><div class="wrap split flip" style="padding-top:44px;padding-bottom:56px"><div class="stack">{trail}<h1 style="font-size:54px">Therapy shouldn’t start with guessing the price</h1><p style="font-size:20px;margin:0">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p></div><img class="illus" src="/assets/img/chairs.svg" width="560" height="420" alt=""></div></section>
+    body = f"""<section class="hero" style="--hb:var(--tag)"><div class="wrap split" style="padding-top:36px;padding-bottom:36px"><div class="stack">{trail}<h1 style="font-size:54px">Therapy shouldn’t start with guessing the price</h1><p style="font-size:20px;margin:0">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p></div><img style="width:100%;height:auto;display:block" src="/assets/img/hero.svg" width="660" height="500" alt=""></div></section>
 <section class="band"><div class="wrap"><ul class="ways"><li><h3>What we do</h3><p>We’re a directory. We help people in Ontario find registered therapists who offer low-cost and sliding-scale sessions. We don’t provide therapy ourselves.</p></li>
 <li><h3>Who can be listed</h3><p>Registered professionals, including those in supervised practice. We check every registration on the college’s public register before a profile goes live.</p></li>
 <li><h3>How we make money</h3><p>Therapists pay a flat monthly fee to be listed. We never charge referral fees or take a share of session fees, and nobody can pay to rank higher.</p></li>
@@ -203,7 +209,7 @@ def about(b):
 
 
 def not_found(b):
-    body = """<section class="hero"><div class="wrap split flip" style="padding-top:72px;padding-bottom:88px"><div class="stack"><h1 style="font-size:54px">We can’t find that page</h1><p style="font-size:20px;margin:0">It may have moved, or the link has a typo. These are good places to start again.</p><div class="chips"><a class="btn" href="/therapists/">Find a therapist</a><a class="btn ghost" href="/find-help/">Get free help</a><a class="btn ghost" href="/">Home page</a></div></div><img class="illus" src="/assets/img/chairs.svg" width="560" height="420" alt=""></div></section>"""
+    body = """<section class="hero" style="--hb:#FFE9A8"><div class="wrap split flip" style="padding-top:72px;padding-bottom:88px"><div class="stack"><h1 style="font-size:54px">We can’t find that page</h1><p style="font-size:20px;margin:0">It may have moved, or the link has a typo. These are good places to start again.</p><div class="chips"><a class="btn" href="/therapists/">Find a therapist</a><a class="btn ghost" href="/find-help/">Get free help</a><a class="btn ghost" href="/">Home page</a></div></div><img class="scene" src="/assets/img/lost.svg" width="310" height="280" alt=""></div></section>"""
     t.shell(b, "_404tmp", "Page not found | Cheap Therapy", "Page not found.", body)
     src = os.path.join(b.OUT, "_404tmp", "index.html")
     s = open(src).read().replace('content="index,follow"', 'content="noindex,follow"')
