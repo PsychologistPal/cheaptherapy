@@ -29,7 +29,6 @@ var CT = (function () {
   }
   function avatar(t, s) {
     s = s || 92;
-    if (t.sample) return '<img class="avatar" style="width:' + s + 'px;height:' + s + 'px" src="/assets/img/sample-' + ((parseInt(String(t.id).replace(/\D/g, ''), 10) || 0) % 6) + '.svg" alt="">';
     if (t.photo) return '<img class="avatar" style="width:' + s + 'px;height:' + s + 'px" src="' + esc(t.photo) + '" alt="">';
     var ini = t.sample ? '' : esc((t.name || '').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2));
     return '<div class="avatar" style="width:' + s + 'px;height:' + s + 'px;font:600 ' + Math.round(s / 3) + 'px var(--display)" aria-hidden="true">' +

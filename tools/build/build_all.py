@@ -11,7 +11,6 @@ b.OUT = OUT
 import build_v2 as v2
 import build_blog as blog
 import pages
-import art
 
 e = html.escape
 
@@ -50,7 +49,7 @@ def profiles():
         desc = f"{t.get('summary', '')} Fees from ${t.get('feeLow')} per session. {t.get('designation', '')}, {where}."
         body = '<section class="hero"><div class="wrap" style="padding-top:22px;padding-bottom:22px"><a href="/therapists/">Back to all therapists</a></div></section><div class="wrap" style="padding-top:28px;padding-bottom:64px" id="profile"><p class="muted">Loading…</p></div>'
         path = f"therapist/{t['id']}"
-        b.page(path, title, desc, body, og_type="profile", scripts='<script src="/assets/directory.js?v=5"></script><script>CT.profile();</script>')
+        b.page(path, title, desc, body, og_type="profile", scripts='<script src="/assets/directory.js?v=6"></script><script>CT.profile();</script>')
         if t.get("sample"):
             fp = os.path.join(OUT, path, "index.html")
             h = open(fp).read().replace('content="index,follow"', 'content="noindex,follow"', 1)
@@ -92,7 +91,6 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     for n in os.listdir(os.path.join(HERE, "img")):
         shutil.copy(os.path.join(HERE, "img", n), os.path.join(OUT, "assets", "" if n == "favicon.svg" else "img", n))
-    art.write(OUT)
     shutil.copy(os.path.join(HERE, "directory.js"), os.path.join(OUT, "assets", "directory.js"))
     shutil.copy(os.path.join(HERE, "therapist-signup.js"), os.path.join(OUT, "functions", "api", "therapist-signup.js"))
     shutil.copy(os.path.join(HERE, "_middleware.js"), os.path.join(OUT, "functions", "_middleware.js"))
