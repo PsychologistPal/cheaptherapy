@@ -45,7 +45,7 @@ def sel(name, label, items, first="Any"):
 
 
 def search():
-    body = f"""<section class="hero" style="padding:0;--hb:#FFCF4A"><div class="wrap" style="padding-top:44px;padding-bottom:40px">
+    body = f"""<section class="hero" style="padding:0;--hb:#A9D4FA"><div class="wrap" style="padding-top:44px;padding-bottom:40px">
 <h1 id="count" style="font-size:48px">Find a therapist</h1><p class="muted" style="margin:8px 0 0">Registered Ontario therapists with low-cost and sliding-scale spots. Results are never ordered by payment.</p></div></section>
 <div class="wrap"><div class="layout">
 <aside class="filters card" aria-label="Filters"><form id="filters" style="display:flex;flex-direction:column;gap:16px">

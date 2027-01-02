@@ -51,7 +51,7 @@ def home(b):
          "description": "A directory of registered therapists in Ontario who offer low-cost and sliding-scale sessions, with the fee on every profile."},
         {"@type": "WebSite", "@id": t.SITE + "/#site", "name": "Cheap Therapy", "alternateName": "CheapTherapy.ca", "url": t.SITE + "/", "inLanguage": "en-CA", "publisher": {"@id": t.SITE + "/#org"}}]})
     body = f"""{org}
-<section class="hero" style="--hb:var(--tag)"><div class="wrap" style="padding-top:34px;padding-bottom:56px"><div class="top"><div>
+<section class="hero" style="--hb:#A9D4FA"><div class="wrap" style="padding-top:34px;padding-bottom:56px"><div class="top"><div>
 <h1 style="font-size:58px">Affordable therapy in Ontario that starts with what you can pay</h1>
 <p style="font-size:20px;max-width:660px;margin:20px 0 0">Pick a price. See registered therapists with low-cost and sliding-scale spots, and the fee on every profile. Then contact them directly.</p></div>
 <img src="/assets/img/hero.svg" width="660" height="500" alt="Two price-tag characters talking in armchairs, with a cat asleep on the rug" fetchpriority="high"></div>
@@ -184,7 +184,7 @@ def city(b, c):
 {f'<p>{WALK[c]}</p>' if c in WALK else ''}<p>Adults with depression or anxiety can sign up for free CBT through the Ontario Structured Psychotherapy program. For {c}, start with <a href="{o[1]}" rel="noopener">{o[0]}</a>.</p>
 <p>For anything else, <a href="https://www.connexontario.ca/" rel="noopener">ConnexOntario</a> knows the free services in your area and how long the wait is. Call 1-866-531-2600, day or night. Anyone up to 17, and their parents, can use <a href="https://onestoptalk.ca/" rel="noopener">One Stop Talk</a> for a free session by phone or video.</p>{guide}
 <p class="tiny">Checked December 2026. Programs change, so confirm on their own page.</p></div>
-<div class="card" style="background:#FFE9A8;border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:10px">Not sure where to begin?</h2><p style="margin:0 0 18px">Answer five questions and get a short plan for your age, area and budget, with a message you can send to therapists.</p><a class="btn" href="/find-help/">Get my free help plan</a></div></div></section>
+<div class="card" style="background:#DCE3FF;border:0;padding:30px"><h2 style="font-size:27px;margin-bottom:10px">Not sure where to begin?</h2><p style="margin:0 0 18px">Answer five questions and get a short plan for your age, area and budget, with a message you can send to therapists.</p><a class="btn" href="/find-help/">Get my free help plan</a></div></div></section>
 <section class="band"><div class="wrap stack"><h2 style="font-size:28px">By concern</h2><div class="chips">{topics}</div><h2 style="font-size:28px;margin-top:20px">Other cities</h2><div class="chips">{others}</div></div></section>"""
     opts = dict(target="matches", city=c, more=f"/therapists/?city={c}", limit=6)
     t.shell(b, f"therapists/ontario/{slug}", f"Affordable therapists in {c}, ON | Cheap Therapy", f"Low-cost and sliding-scale therapists in {c}, Ontario, with fees shown upfront, plus free local options to try first.", body, scripts=f"{DIR_JS}<script>CT.embed({json.dumps(opts)});</script>")
@@ -200,7 +200,7 @@ def ontario(b):
 
 def about(b):
     trail = t.crumbs([("Home", "/"), ("About", "/about/")])
-    body = f"""<section class="hero" style="--hb:var(--tag)"><div class="wrap split" style="padding-top:36px;padding-bottom:36px"><div class="stack">{trail}<h1 style="font-size:54px">Therapy shouldn’t start with guessing the price</h1><p style="font-size:20px;margin:0">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p></div><img style="width:100%;height:auto;display:block" src="/assets/img/hero.svg" width="660" height="500" alt=""></div></section>
+    body = f"""<section class="hero" style="--hb:#A9D4FA"><div class="wrap split" style="padding-top:36px;padding-bottom:36px"><div class="stack">{trail}<h1 style="font-size:54px">Therapy shouldn’t start with guessing the price</h1><p style="font-size:20px;margin:0">Too many people who need therapy go without it, and too many therapists who could help have open hours. We built Cheap Therapy to close that gap.</p></div><img style="width:100%;height:auto;display:block" src="/assets/img/hero.svg" width="660" height="500" alt=""></div></section>
 <section class="band"><div class="wrap"><ul class="ways"><li><h3>What we do</h3><p>We’re a directory. We help people in Ontario find registered therapists who offer low-cost and sliding-scale sessions. We don’t provide therapy ourselves.</p></li>
 <li><h3>Who can be listed</h3><p>Registered professionals, including those in supervised practice. We check every registration on the college’s public register before a profile goes live.</p></li>
 <li><h3>How we make money</h3><p>Therapists pay a flat monthly fee to be listed. We never charge referral fees or take a share of session fees, and nobody can pay to rank higher.</p></li>
@@ -209,7 +209,7 @@ def about(b):
 
 
 def not_found(b):
-    body = """<section class="hero" style="--hb:#FFE9A8"><div class="wrap split flip" style="padding-top:72px;padding-bottom:88px"><div class="stack"><h1 style="font-size:54px">We can’t find that page</h1><p style="font-size:20px;margin:0">It may have moved, or the link has a typo. These are good places to start again.</p><div class="chips"><a class="btn" href="/therapists/">Find a therapist</a><a class="btn ghost" href="/find-help/">Get free help</a><a class="btn ghost" href="/">Home page</a></div></div><img class="scene" src="/assets/img/lost.svg" width="310" height="280" alt=""></div></section>"""
+    body = """<section class="hero" style="--hb:#DCE3FF"><div class="wrap split flip" style="padding-top:72px;padding-bottom:88px"><div class="stack"><h1 style="font-size:54px">We can’t find that page</h1><p style="font-size:20px;margin:0">It may have moved, or the link has a typo. These are good places to start again.</p><div class="chips"><a class="btn" href="/therapists/">Find a therapist</a><a class="btn ghost" href="/find-help/">Get free help</a><a class="btn ghost" href="/">Home page</a></div></div><img class="scene" src="/assets/img/lost.svg" width="310" height="280" alt=""></div></section>"""
     t.shell(b, "_404tmp", "Page not found | Cheap Therapy", "Page not found.", body)
     src = os.path.join(b.OUT, "_404tmp", "index.html")
     s = open(src).read().replace('content="index,follow"', 'content="noindex,follow"')

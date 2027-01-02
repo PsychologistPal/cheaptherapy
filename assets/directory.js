@@ -188,7 +188,7 @@ var CT = (function () {
           row('Years in practice', esc(t.yearsInPractice || '')) + row('Education', esc(t.education || '')) + row('Clinical supervisor', t.supervised ? esc(t.supervisor || '') : '')) +
         '<p class="tiny" style="margin:0">Cheap Therapy does not show reviews or testimonials, in line with the advertising rules for regulated health professionals in Ontario. Bookings and cancellations are arranged directly with the therapist.</p></div>' +
         '<aside style="flex:1 1 320px;max-width:390px;min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:84px">' +
-        '<section class="card" style="border:3px solid #FFCF4A;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Finances</h2>' +
+        '<section class="card" style="border:3px solid #FF9478;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Finances</h2>' +
         row('Reduced fee', fee(t)) + row('Standard session', t.standardFee ? '$' + esc(t.standardFee) : '') + row('Couples session', t.couplesFee ? '$' + esc(t.couplesFee) : '') +
         row('Session length', esc(t.sessionLength || 50) + ' min') +
         (arr(t.payment).length ? '<p class="tiny" style="margin:0">Payment: ' + esc(arr(t.payment).join(', ')) + '</p>' : '') +
@@ -197,7 +197,7 @@ var CT = (function () {
         '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Contact ' + first + '</h2>' + contact.join('') +
         '<p class="tiny" style="margin:0">You contact the therapist directly; we never see your messages. Please don\'t share detailed health information in a first message.</p></section>' +
         (t.city || t.address ? '<section class="card"><h2 style="font-size:20px;margin-bottom:8px">Location</h2><p class="muted" style="margin:0">' + esc(t.address || '') + (t.address ? '<br>' : '') + esc(t.city || '') + (t.city ? ', ON' : '') + (online(t) ? '<br>Also available online across Ontario' : '') + '</p></section>' : '') +
-        '<p class="small" style="margin:0;color:#4A3800;background:#FFF1C4;padding:14px;border-radius:10px">In crisis? Call or text 9-8-8 any time, or 911 in an emergency.</p></aside></div>';
+        '<p class="small" style="margin:0;color:#5A2416;background:#FFE8E0;padding:14px;border-radius:10px">In crisis? Call or text 9-8-8 any time, or 911 in an emergency.</p></aside></div>';
     });
   }
   return { search: search, profile: profile, embed: embed };

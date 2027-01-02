@@ -12,7 +12,7 @@ SITE = "https://cheaptherapy.ca"
 CTA = """<div class="card" style="margin:34px 0;padding:28px;background:#DFECFC;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div style="max-width:520px"><h2 style="font-size:24px;margin-bottom:6px">Find affordable therapy in Ontario</h2><p class="muted" style="margin:0">Search registered therapists by concern and the most you can pay. Fees are on every profile, and it's free to use.</p></div>
 <a class="btn" href="/therapists/">Find a therapist</a></div>"""
-CTA_T = """<div class="card" style="margin:34px 0;padding:28px;background:#FFE9A8;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+CTA_T = """<div class="card" style="margin:34px 0;padding:28px;background:#FFE0D6;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div style="max-width:520px"><h2 style="font-size:24px;margin-bottom:6px">List your practice on Cheap Therapy</h2><p class="muted" style="margin:0">Reach Ontarians who are actively looking for therapy and already know your fee. Flat monthly price, no commission.</p></div>
 <a class="btn" href="/for-therapists/">Create my profile</a></div>"""
 
@@ -157,7 +157,7 @@ def article(p):
     same = [o for o in POSTS if o["slug"] != p["slug"] and bool(o.get("therapists")) == bool(p.get("therapists"))]
     others = (same + [o for o in POSTS if o["slug"] != p["slug"] and o not in same])[:3]
     rel = "".join(f'<a class="card tile" href="/blog/{o["slug"]}/">{html.escape(o["title"])}</a>' for o in others)
-    body = f"""<section class="hero" style="--hb:{["#CFE8F7", "#FFD9CC", "#E2D8FB", "#CDECDD", "#FFE9A8", "#FBD5E3"][POSTS.index(p) % 6]}"><div class="wrap" style="max-width:860px;padding-top:44px;padding-bottom:52px">
+    body = f"""<section class="hero" style="--hb:{["#CFE8F7", "#FFD9CC", "#E2D8FB", "#CDECDD", "#DCE3FF", "#FBD5E3"][POSTS.index(p) % 6]}"><div class="wrap" style="max-width:860px;padding-top:44px;padding-bottom:52px">
 {theme.crumbs([("Home", "/"), ("Guides", "/blog/"), (p["title"], f"/blog/{p['slug']}/")])}
 <h1 style="font-size:50px;margin-top:18px">{html.escape(p['title'])}</h1>
 <p class="muted" style="margin:14px 0 0;font-size:18px">{html.escape(p['desc'])}</p>
